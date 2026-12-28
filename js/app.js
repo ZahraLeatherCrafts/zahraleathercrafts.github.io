@@ -1408,22 +1408,102 @@
         track.dataset.slideshowBound = '1';
         var current = 0;
         var paused = false;
+        var timer = null;
+        var waitingForIndex = -1;
+
+        var isImageLoaded = function (img) {
+          return !!(img && img.complete && img.naturalWidth > 0);
+        };
+
+        var scheduleNext = function () {
+          if (timer) clearTimeout(timer);
+          timer = setTimeout(tryAdvance, 3000);
+        };
+
+        var prepareSlideImage = function (img, onReady) {
+          if (!img) return;
+          if (isImageLoaded(img)) {
+            if (img.dataset.coverDecoded === '1' || typeof img.decode !== 'function') {
+              if (onReady) onReady();
+              return;
+            }
+            if (!img.dataset.coverDecoding) {
+              img.dataset.coverDecoding = '1';
+              img.decode().then(function () {
+                img.dataset.coverDecoded = '1';
+                delete img.dataset.coverDecoding;
+                if (onReady) onReady();
+              }, function () {
+                img.dataset.coverDecoded = '1';
+                delete img.dataset.coverDecoding;
+                if (onReady) onReady();
+              });
+            }
+            return;
+          }
+          if (!img.dataset.coverLoadBound) {
+            img.dataset.coverLoadBound = '1';
+            img.addEventListener('load', function () {
+              prepareSlideImage(img, function () {
+                var slideEl = img.closest('.product-cover-slide');
+                var idx = Array.prototype.indexOf.call(slides, slideEl);
+                if (waitingForIndex === idx && track.isConnected && !paused && !(typeof document.hidden === 'boolean' && document.hidden)) {
+                  advanceTo(idx);
+                }
+              });
+            });
+          }
+        };
+
+        var advanceTo = function (nextIdx) {
+          waitingForIndex = -1;
+          current = nextIdx;
+          slides.forEach(function (slide, index) {
+            slide.classList.toggle('is-active', index === current);
+          });
+          var upcoming = (current + 1) % count;
+          prepareSlideImage(slides[upcoming] && slides[upcoming].querySelector('img'));
+          scheduleNext();
+        };
+
+        var tryAdvance = function () {
+          if (!track.isConnected) {
+            if (timer) clearTimeout(timer);
+            return;
+          }
+          if (paused || (typeof document.hidden === 'boolean' && document.hidden)) {
+            scheduleNext();
+            return;
+          }
+          var nextIdx = (current + 1) % count;
+          var nextImg = slides[nextIdx] && slides[nextIdx].querySelector('img');
+          if (!isImageLoaded(nextImg)) {
+            waitingForIndex = nextIdx;
+            prepareSlideImage(nextImg);
+            scheduleNext();
+            return;
+          }
+          if (typeof nextImg.decode === 'function' && nextImg.dataset.coverDecoded !== '1') {
+            waitingForIndex = nextIdx;
+            prepareSlideImage(nextImg, function () {
+              if (waitingForIndex === nextIdx && track.isConnected && !paused && !(typeof document.hidden === 'boolean' && document.hidden)) {
+                advanceTo(nextIdx);
+              }
+            });
+            return;
+          }
+          advanceTo(nextIdx);
+        };
+
         var card = track.closest('.product-card');
         if (card) {
           card.addEventListener('mouseenter', function () { paused = true; });
           card.addEventListener('mouseleave', function () { paused = false; });
         }
-        var timer = setInterval(function () {
-          if (!track.isConnected) {
-            clearInterval(timer);
-            return;
-          }
-          if (paused || (typeof document.hidden === 'boolean' && document.hidden)) return;
-          current = (current + 1) % count;
-          slides.forEach(function (slide, index) {
-            slide.classList.toggle('is-active', index === current);
-          });
-        }, 3000);
+
+        // Pre-bind load/decode tracking for the next cover image right away
+        prepareSlideImage(slides[1] && slides[1].querySelector('img'));
+        scheduleNext();
       });
     },
 
