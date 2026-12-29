@@ -6,6 +6,57 @@
 (function () {
   'use strict';
 
+  // ── TEMPORARY MAINTENANCE OVERLAY (remove this block when migration is complete) ──
+  var ZAHRA_MAINTENANCE_ACTIVE = true;
+  function renderMaintenanceOverlay() {
+    if (typeof document === 'undefined' || document.getElementById('zahraMaintenanceOverlay')) return;
+    var overlay = document.createElement('div');
+    overlay.id = 'zahraMaintenanceOverlay';
+    overlay.setAttribute('role', 'dialog');
+    overlay.setAttribute('aria-modal', 'true');
+    overlay.style.cssText = [
+      'position:fixed', 'inset:0', 'z-index:2147483647',
+      'background-color:#fbf7f1',
+      'background-image:url("assets/images/home-small-sprig-texture.png")',
+      'background-position:center top',
+      'background-repeat:repeat',
+      'background-size:clamp(520px,48vw,700px) auto',
+      'background-attachment:fixed',
+      'color:#2b1810', 'display:flex', 'align-items:center', 'justify-content:center',
+      'padding:24px', 'overflow-y:auto', 'text-align:center',
+      'font-family:"Plus Jakarta Sans","Cairo",system-ui,-apple-system,sans-serif'
+    ].join(';');
+    overlay.innerHTML =
+      '<div style="max-width:560px;width:100%;background:rgba(255,253,249,0.96);border:1px solid #e2d3bf;border-radius:20px;padding:36px 28px;box-shadow:0 20px 50px rgba(43,24,16,0.10);text-align:center;">' +
+        '<div style="font-size:13px;letter-spacing:2.5px;text-transform:uppercase;color:#8b4a24;font-weight:700;margin-bottom:8px;text-align:center;">Zahra Leather Crafts</div>' +
+        '<div style="width:52px;height:3px;background:#8b4a24;margin:0 auto 22px;border-radius:99px;"></div>' +
+        '<h1 style="font-size:28px;line-height:1.25;margin:0 0 12px;color:#2b1810;font-weight:800;text-align:center;">Site Under Maintenance</h1>' +
+        '<p style="font-size:15.5px;line-height:1.65;margin:0 0 18px;color:#5a4336;text-align:center;">We are currently upgrading our website and will be back shortly.<br>In the meantime, you can DM us directly to place an order or ask about any piece.</p>' +
+        '<hr style="border:none;border-top:1px solid #eadfce;margin:20px 0;" />' +
+        '<h2 dir="rtl" style="font-size:24px;line-height:1.35;margin:0 0 10px;color:#2b1810;font-weight:800;text-align:center !important;font-family:\'Cairo\',system-ui,sans-serif;">الموقع تحت الصيانة مؤقتاً</h2>' +
+        '<p dir="rtl" style="font-size:15.5px;line-height:1.8;margin:0 0 26px;color:#5a4336;text-align:center !important;font-family:\'Cairo\',system-ui,sans-serif;">نقوم حالياً بتحديث الموقع وسنعود للعمل قريباً جداً.<br>خلال هذه الفترة يمكنكم مراسلتنا مباشرة للطلب أو الاستفسار عن أي منتج.</p>' +
+        '<div style="display:flex;flex-direction:column;gap:10px;">' +
+          '<a href="https://wa.me/201014954900" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 20px;border-radius:12px;background:#25D366;color:#fff;font-weight:700;font-size:15px;text-decoration:none;">💬 DM on WhatsApp (+20 1014954900)</a>' +
+          '<a href="https://www.facebook.com/share/1SV4WyKLzf/" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 20px;border-radius:12px;background:#7c3a16;color:#fff;font-weight:700;font-size:14.5px;text-decoration:none;">📩 DM on Facebook</a>' +
+          '<a href="https://instagram.com/zahraleathercrafts" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 20px;border-radius:12px;background:#6b1d2f;color:#fff;font-weight:700;font-size:14.5px;text-decoration:none;">📷 DM on Instagram</a>' +
+        '</div>' +
+      '</div>';
+    if (document.body) {
+      document.body.style.overflow = 'hidden';
+      document.body.appendChild(overlay);
+    } else if (document.documentElement) {
+      document.documentElement.appendChild(overlay);
+    }
+  }
+  if (ZAHRA_MAINTENANCE_ACTIVE && typeof document !== 'undefined') {
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', renderMaintenanceOverlay);
+    } else {
+      renderMaintenanceOverlay();
+    }
+  }
+  // ── END TEMPORARY MAINTENANCE OVERLAY ────────────────────────────────────────────
+
   function escapeHtml(str) {
     return String(str || '')
       .replace(/&/g, '&amp;')
@@ -172,8 +223,8 @@
       var list = Array.prototype.slice.call(files || []).filter(Boolean);
       if (!list.length) return [];
       var client = window.zahraSupabaseClient;
-      if (!client && window.supabase && typeof window.supabase.createClient === 'function') {
-        client = window.supabase.createClient('https://qzyszxyzgxruhjwexrnn.supabase.co', 'sb_publishable_eUdZyIx7UjRg0cBDa3e7Qw_GQUW-cwH');
+      if (!client && typeof window.createZahraCloudflareClient === 'function') {
+        client = window.createZahraCloudflareClient();
         window.zahraSupabaseClient = client;
       }
       if (!client) throw new Error('The upload service is unavailable. Please try again shortly.');
@@ -665,8 +716,9 @@
 
       try {
         var sb = window.zahraSupabaseClient;
-        if (!sb && window.supabase && typeof window.supabase.createClient === 'function') {
-          sb = window.supabase.createClient('https://qzyszxyzgxruhjwexrnn.supabase.co', 'sb_publishable_eUdZyIx7UjRg0cBDa3e7Qw_GQUW-cwH');
+        if (!sb && typeof window.createZahraCloudflareClient === 'function') {
+          sb = window.createZahraCloudflareClient();
+          window.zahraSupabaseClient = sb;
         }
 
         if (!sb) {
@@ -1036,7 +1088,10 @@
     },
 
     isSupabaseStorageUrl: function (url) {
-      return typeof url === 'string' && url.indexOf('https://qzyszxyzgxruhjwexrnn.supabase.co/storage/v1/object/public/') === 0;
+      return typeof url === 'string' && (
+        url.indexOf('https://qzyszxyzgxruhjwexrnn.supabase.co/storage/v1/object/public/') === 0 ||
+        url.indexOf('https://pub-059977dcc8a34c23a0bf181f25c5cfa0.r2.dev/') === 0
+      );
     },
 
     buildResponsiveImageAttrs: function (url, responsiveMap, sizesAttr) {
