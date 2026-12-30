@@ -180,9 +180,8 @@ document.addEventListener('DOMContentLoaded', async () => {
   const session = await guardDashboard();
   if (!session) return;
 
-  // 2. Fetch categories & products
-  await loadCategories();
-  await loadProducts();
+  // 2. Fetch categories & products in parallel
+  await Promise.all([loadCategories(), loadProducts()]);
 
   // 3. Bind search & UI events
   bindSearchEvents();
