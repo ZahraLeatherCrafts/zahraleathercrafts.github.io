@@ -822,6 +822,52 @@ body.admin-app {
   background: var(--primary-light);
 }
 
+.btn-maintenance-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  border-radius: 999px;
+  border: 1px solid #d9c5ad;
+  background: #faf5ee;
+  color: #5a4336;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, color 0.15s, box-shadow 0.15s;
+  white-space: nowrap;
+}
+
+.btn-maintenance-toggle:hover {
+  border-color: var(--primary);
+  background: #fff;
+}
+
+.btn-maintenance-toggle .maint-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #9c8a7b;
+  flex-shrink: 0;
+}
+
+.btn-maintenance-toggle.is-active {
+  background: #6b1d2f;
+  border-color: #6b1d2f;
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(107, 29, 47, 0.28);
+}
+
+.btn-maintenance-toggle.is-active .maint-dot {
+  background: #fbbf24;
+  box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.25);
+}
+
+.btn-maintenance-toggle:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
 .btn-delete-product {
   background: none;
   border: none;
