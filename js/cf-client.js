@@ -44,21 +44,25 @@
       }
       opts.headers = headers;
 
-      const res = await fetch(baseUrl + path, opts);
-      let data = null;
-      const text = await res.text();
-      if (text) {
-        try {
-          data = JSON.parse(text);
-        } catch {
-          data = { message: text };
+      try {
+        const res = await fetch(baseUrl + path, opts);
+        let data = null;
+        const text = await res.text();
+        if (text) {
+          try {
+            data = JSON.parse(text);
+          } catch {
+            data = { message: text };
+          }
         }
+        if (!res.ok) {
+          const msg = (data && (data.error || data.message)) || ('HTTP ' + res.status);
+          return { data: null, error: { message: msg, status: res.status } };
+        }
+        return { data, error: null };
+      } catch (err) {
+        return { data: null, error: { message: err && err.message ? err.message : 'Network error' } };
       }
-      if (!res.ok) {
-        const msg = (data && (data.error || data.message)) || ('HTTP ' + res.status);
-        return { data: null, error: { message: msg, status: res.status } };
-      }
-      return { data, error: null };
     }
 
     const auth = {
@@ -192,9 +196,9 @@
           }
 
           if (state.single) {
-            return { data: rows[0] || null, error: null };
+            return { data: rows[0] || null, count: rows.length, error: null };
           }
-          return { data: rows, error: null };
+          return { data: state.head ? null : rows, count: rows.length, error: null };
         }
 
         if (state.op === 'insert') {
@@ -272,7 +276,10 @@
       }
 
       const builder = {
-        select() { return builder; },
+        select(_cols, opts) {
+          if (opts && opts.head) state.head = true;
+          return builder;
+        },
         insert(payload) { state.op = 'insert'; state.payload = payload; return builder; },
         upsert(payload) { state.op = 'upsert'; state.payload = payload; return builder; },
         update(payload) { state.op = 'update'; state.payload = payload; return builder; },
