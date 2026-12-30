@@ -142,6 +142,7 @@
         payload: null,
         filters: [],
         orders: [],
+        limitCount: null,
         single: false,
       };
 
@@ -193,6 +194,10 @@
               }
               return 0;
             });
+          }
+
+          if (state.limitCount !== null && state.limitCount >= 0) {
+            rows = rows.slice(0, state.limitCount);
           }
 
           if (state.single) {
@@ -288,6 +293,11 @@
         ilike(col, val) { state.filters.push({ type: 'ilike', col, val }); return builder; },
         order(col, opts) {
           state.orders.push({ col, ascending: !opts || opts.ascending !== false });
+          return builder;
+        },
+        limit(n) {
+          const num = parseInt(n, 10);
+          if (!Number.isNaN(num) && num >= 0) state.limitCount = num;
           return builder;
         },
         maybeSingle() { state.single = true; return builder; },
