@@ -28,7 +28,7 @@
   width: 340px;
   max-width: 85vw;
   background-color: #ead9c6;
-  background-image: url('../assets/images/botanical-pattern-reference-cream-subtle.png');
+  background-image: url('../assets/images/botanical-pattern-reference-cream-subtle.webp');
   background-size: 420px auto;
   background-position: center top;
   z-index: 101;
@@ -1016,7 +1016,7 @@
   min-height: 104px;
   justify-content: center;
   background:
-    url('../assets/images/home-small-sprig-texture.png') center / 420px auto repeat,
+    url('../assets/images/home-small-sprig-texture.webp') center / 420px auto repeat,
     linear-gradient(135deg, var(--leather-espresso) 0%, #382115 100%);
   background-blend-mode: screen, normal;
 }
@@ -1067,7 +1067,7 @@
   background-color: var(--bg-surface);
   background-image:
     linear-gradient(rgba(255, 253, 249, 0.62), rgba(255, 253, 249, 0.62)),
-    url('../assets/images/home-small-sprig-texture.png');
+    url('../assets/images/home-small-sprig-texture.webp');
   background-size: auto, 520px auto;
   background-position: center, center top;
 }

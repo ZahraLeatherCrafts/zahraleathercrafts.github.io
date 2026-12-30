@@ -97,7 +97,7 @@ body {
 }
 
 .home-page-texture {
-  background-image: url('../assets/images/home-small-sprig-texture.png');
+  background-image: url('../assets/images/home-small-sprig-texture.webp');
   background-attachment: fixed;
   background-position: center top;
   background-repeat: repeat;
@@ -105,7 +105,7 @@ body {
 }
 
 .product-page-texture {
-  background-image: url('../assets/images/home-small-sprig-texture.png');
+  background-image: url('../assets/images/home-small-sprig-texture.webp');
   background-attachment: fixed;
   background-position: center top;
   background-repeat: repeat;
@@ -114,14 +114,14 @@ body {
 
 .shop-hero-texture {
   background:
-    url('../assets/images/home-small-sprig-texture.png') center top / clamp(520px, 48vw, 700px) auto repeat,
+    url('../assets/images/home-small-sprig-texture.webp') center top / clamp(520px, 48vw, 700px) auto repeat,
     linear-gradient(135deg, var(--leather-espresso) 0%, #382115 100%);
   background-attachment: fixed, scroll;
 }
 
 .brown-hero-texture {
   background:
-    url('../assets/images/home-small-sprig-texture.png') center top / clamp(520px, 48vw, 700px) auto repeat,
+    url('../assets/images/home-small-sprig-texture.webp') center top / clamp(520px, 48vw, 700px) auto repeat,
     linear-gradient(135deg, var(--leather-espresso) 0%, #382115 100%);
   background-attachment: fixed, scroll;
 }
@@ -681,7 +681,7 @@ img {
 .categories-showcase-section {
   --botanical-tile-size: clamp(560px, 55vw, 760px);
   background-color: var(--bg-cream);
-  background-image: url('../assets/images/botanical-pattern-reference-cognac-subtle.png');
+  background-image: url('../assets/images/botanical-pattern-reference-cognac-subtle.webp');
   background-attachment: fixed;
   background-position: center top;
   background-repeat: repeat;
@@ -696,7 +696,7 @@ img {
   overflow: hidden;
   padding: 80px 0;
   background:
-    url('../assets/images/botanical-pattern-reference-cream-subtle.png') center top / var(--botanical-tile-size) auto repeat,
+    url('../assets/images/botanical-pattern-reference-cream-subtle.webp') center top / var(--botanical-tile-size) auto repeat,
     radial-gradient(circle at 12% 18%, rgba(198, 128, 56, 0.2), transparent 32%),
     radial-gradient(circle at 88% 76%, rgba(123, 70, 35, 0.28), transparent 30%),
     linear-gradient(135deg, #21130D 0%, #3A2014 42%, #4A2919 70%, #2A1710 100%);
@@ -1239,7 +1239,7 @@ img {
   padding: 60px 48px;
   position: relative;
   z-index: 2;
-  background-image: url('../assets/images/botanical-pattern-reference-cream-subtle.png');
+  background-image: url('../assets/images/botanical-pattern-reference-cream-subtle.webp');
   background-position: center;
   background-repeat: repeat;
   background-size: var(--botanical-tile-size) auto;
@@ -1312,7 +1312,7 @@ img {
   position: absolute;
   z-index: -1;
   inset: 0;
-  background-image: url('../assets/images/products-botanical-texture.png');
+  background-image: url('../assets/images/products-botanical-texture.webp');
   background-attachment: fixed;
   background-position: center top;
   background-repeat: repeat;
@@ -1324,7 +1324,7 @@ img {
 .craft-philosophy-panel {
   --botanical-tile-size: clamp(560px, 55vw, 760px);
   background:
-    url('../assets/images/botanical-pattern-reference-cream-subtle.png') center top / var(--botanical-tile-size) auto repeat,
+    url('../assets/images/botanical-pattern-reference-cream-subtle.webp') center top / var(--botanical-tile-size) auto repeat,
     linear-gradient(135deg, var(--leather-espresso) 0%, #382115 100%);
   background-attachment: fixed, fixed;
   color: #FFFFFF;
@@ -1342,7 +1342,7 @@ img {
 .contact-content-section {
   --botanical-tile-size: clamp(560px, 55vw, 760px);
   background-color: var(--bg-cream);
-  background-image: url('../assets/images/botanical-pattern-reference-cognac-subtle.png');
+  background-image: url('../assets/images/botanical-pattern-reference-cognac-subtle.webp');
   background-attachment: fixed;
   background-position: center top;
   background-repeat: repeat;
@@ -1561,7 +1561,7 @@ img {
   position: absolute;
   z-index: -1;
   inset: 0;
-  background-image: url('../assets/images/products-botanical-texture.png');
+  background-image: url('../assets/images/products-botanical-texture.webp');
   background-attachment: fixed;
   background-position: center top;
   background-repeat: repeat;
@@ -2785,7 +2785,7 @@ img {
   max-height: 100dvh;
   overflow: hidden;
   background-color: var(--bg-cream);
-  background-image: url('../assets/images/home-small-sprig-texture.png');
+  background-image: url('../assets/images/home-small-sprig-texture.webp');
   background-position: center top;
   background-repeat: repeat;
   background-size: clamp(520px, 48vw, 700px) auto;
@@ -3277,7 +3277,7 @@ img {
   overflow: hidden;
   padding: 70px 0;
   background:
-    url('../assets/images/botanical-pattern-reference-cream-subtle.png') center top / var(--botanical-tile-size) auto repeat,
+    url('../assets/images/botanical-pattern-reference-cream-subtle.webp') center top / var(--botanical-tile-size) auto repeat,
     radial-gradient(circle at 12% 18%, rgba(198, 128, 56, 0.2), transparent 32%),
     radial-gradient(circle at 88% 76%, rgba(123, 70, 35, 0.28), transparent 30%),
     linear-gradient(135deg, #21130D 0%, #3A2014 42%, #4A2919 70%, #2A1710 100%);
