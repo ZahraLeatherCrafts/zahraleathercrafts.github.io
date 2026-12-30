@@ -23,7 +23,7 @@
     overlay.style.cssText = [
       'position:fixed', 'inset:0', 'z-index:2147483647',
       'background-color:#fbf7f1',
-      'background-image:url("assets/images/home-small-sprig-texture.png")',
+      'background-image:url("assets/images/home-small-sprig-texture.webp")',
       'background-position:center top',
       'background-repeat:repeat',
       'background-size:clamp(520px,48vw,700px) auto',
@@ -1417,11 +1417,15 @@
         if (coverList.length > 1) {
           mediaHtml = '<div class="product-cover-track" data-cover-count="' + coverList.length + '">' +
             coverList.map(function (coverUrl, slideIdx) {
-            // Slides begin outside the visible card frame, so native lazy loading can
-            // leave a blank panel during the first rotation. Preload the small cover set.
-            var slideLoad = (slideIdx === 0 && isPriority) ? 'loading="eager" fetchpriority="high"' : 'loading="eager"';
             var slideResp = self.buildResponsiveImageAttrs(coverUrl, respMap, sizesAttr);
-            return '<div class="product-cover-slide' + (slideIdx === 0 ? ' is-active' : '') + '"><img src="' + escapeHtml(coverUrl) + '"' + slideResp + ' data-fallback-src="' + escapeHtml(p.image) + '" alt="' + escapeHtml(name) + '" width="1024" height="1024" decoding="async" ' + slideLoad + ' /></div>';
+            if (slideIdx === 0) {
+              return '<div class="product-cover-slide is-active"><img src="' + escapeHtml(coverUrl) + '"' + slideResp + ' data-fallback-src="' + escapeHtml(p.image) + '" alt="' + escapeHtml(name) + '" width="1024" height="1024" decoding="async" ' + imgLoadingAttr + ' /></div>';
+            }
+            // Defer secondary cover slides until the card is near the viewport so they don't compete with logo/hero
+            var lazyAttrs = slideResp
+              .replace(/\ssrcset="/g, ' data-lazy-srcset="')
+              .replace(/\ssizes="/g, ' data-lazy-sizes="');
+            return '<div class="product-cover-slide"><img data-lazy-src="' + escapeHtml(coverUrl) + '"' + lazyAttrs + ' data-fallback-src="' + escapeHtml(p.image) + '" alt="' + escapeHtml(name) + '" width="1024" height="1024" decoding="async" loading="lazy" /></div>';
           }).join('') +
         '</div>';
       } else {
@@ -1486,8 +1490,23 @@
           timer = setTimeout(tryAdvance, 3000);
         };
 
+        var hydrateLazySlide = function (img) {
+          if (!img || !img.dataset || !img.dataset.lazySrc) return;
+          if (img.dataset.lazySrcset) {
+            img.setAttribute('srcset', img.dataset.lazySrcset);
+            delete img.dataset.lazySrcset;
+          }
+          if (img.dataset.lazySizes) {
+            img.setAttribute('sizes', img.dataset.lazySizes);
+            delete img.dataset.lazySizes;
+          }
+          img.src = img.dataset.lazySrc;
+          delete img.dataset.lazySrc;
+        };
+
         var prepareSlideImage = function (img, onReady) {
           if (!img) return;
+          hydrateLazySlide(img);
           if (isImageLoaded(img)) {
             if (img.dataset.coverDecoded === '1' || typeof img.decode !== 'function') {
               if (onReady) onReady();
@@ -1567,9 +1586,22 @@
           card.addEventListener('mouseleave', function () { paused = false; });
         }
 
-        // Pre-bind load/decode tracking for the next cover image right away
-        prepareSlideImage(slides[1] && slides[1].querySelector('img'));
-        scheduleNext();
+        // Pre-bind load/decode tracking for the next cover image only once the card is near the viewport
+        if (typeof IntersectionObserver === 'function') {
+          var obs = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                obs.disconnect();
+                prepareSlideImage(slides[1] && slides[1].querySelector('img'));
+                scheduleNext();
+              }
+            });
+          }, { rootMargin: '250px' });
+          obs.observe(track);
+        } else {
+          prepareSlideImage(slides[1] && slides[1].querySelector('img'));
+          scheduleNext();
+        }
       });
     },
 
