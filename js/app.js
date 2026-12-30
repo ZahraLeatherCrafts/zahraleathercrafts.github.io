@@ -6,8 +6,14 @@
 (function () {
   'use strict';
 
-  // ── TEMPORARY MAINTENANCE OVERLAY (remove this block when migration is complete) ──
-  var ZAHRA_MAINTENANCE_ACTIVE = true;
+  function escapeHtml(str) {
+    return String(str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
   function renderMaintenanceOverlay() {
     if (typeof document === 'undefined' || document.getElementById('zahraMaintenanceOverlay')) return;
     var overlay = document.createElement('div');
@@ -48,21 +54,12 @@
       document.documentElement.appendChild(overlay);
     }
   }
-  if (ZAHRA_MAINTENANCE_ACTIVE && typeof document !== 'undefined') {
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', renderMaintenanceOverlay);
-    } else {
-      renderMaintenanceOverlay();
-    }
-  }
-  // ── END TEMPORARY MAINTENANCE OVERLAY ────────────────────────────────────────────
 
-  function escapeHtml(str) {
-    return String(str || '')
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;');
+  function removeMaintenanceOverlay() {
+    if (typeof document === 'undefined') return;
+    var overlay = document.getElementById('zahraMaintenanceOverlay');
+    if (overlay && overlay.parentNode) overlay.parentNode.removeChild(overlay);
+    if (document.body) document.body.style.overflow = '';
   }
 
   var initialLang = localStorage.getItem('zahra_lang');
@@ -71,7 +68,21 @@
   window.ZahraApp = {
     currentLang: initialLang,
 
+    setMaintenanceMode: function (enabled) {
+      window.__ZAHRA_MAINTENANCE_ACTIVE = Boolean(enabled);
+      if (enabled) {
+        if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', renderMaintenanceOverlay, { once: true });
+        } else {
+          renderMaintenanceOverlay();
+        }
+      } else {
+        removeMaintenanceOverlay();
+      }
+    },
+
     init: function () {
+      if (window.__ZAHRA_MAINTENANCE_ACTIVE) renderMaintenanceOverlay();
       this.applyLanguage(this.currentLang);
       this.setupHeaderScroll();
       this.setupMobileDrawer();

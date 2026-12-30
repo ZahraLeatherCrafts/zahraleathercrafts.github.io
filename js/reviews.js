@@ -7,13 +7,16 @@
 (function () {
   'use strict';
 
-  const SUPABASE_URL = 'https://qzyszxyzgxruhjwexrnn.supabase.co';
-  const SUPABASE_ANON_KEY = 'sb_publishable_eUdZyIx7UjRg0cBDa3e7Qw_GQUW-cwH';
-
   let client = null;
   function getClient() {
-    if (!client && window.supabase && typeof window.supabase.createClient === 'function') {
-      client = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    if (client) return client;
+    if (window.zahraSupabaseClient) {
+      client = window.zahraSupabaseClient;
+      return client;
+    }
+    if (typeof window.createZahraCloudflareClient === 'function') {
+      client = window.createZahraCloudflareClient();
+      window.zahraSupabaseClient = client;
     }
     return client;
   }

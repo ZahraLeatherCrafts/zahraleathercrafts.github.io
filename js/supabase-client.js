@@ -4,11 +4,9 @@
  */
 
 (function () {
-  const SUPABASE_URL = 'https://qzyszxyzgxruhjwexrnn.supabase.co';
-  const SUPABASE_ANON_KEY = 'sb_publishable_eUdZyIx7UjRg0cBDa3e7Qw_GQUW-cwH';
   let client = null;
-  if (window.supabase && typeof window.supabase.createClient === 'function') {
-    client = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+  if (typeof window.createZahraCloudflareClient === 'function') {
+    client = window.createZahraCloudflareClient();
     window.zahraSupabaseClient = client;
   }
 
@@ -160,6 +158,15 @@
     const isAboutPage = window.location.pathname.toLowerCase().includes('about');
 
     data.forEach(item => {
+      if (item.id === 'maintenance_mode') {
+        const enabled = item.image_url === '1' || item.image_url === 'true';
+        if (window.ZahraApp && typeof window.ZahraApp.setMaintenanceMode === 'function') {
+          window.ZahraApp.setMaintenanceMode(enabled);
+        } else {
+          window.__ZAHRA_MAINTENANCE_ACTIVE = enabled;
+        }
+        return;
+      }
       if (!item.image_url) return;
       const originalUrl = ensureOriginalImageUrl(item.image_url);
 
@@ -218,8 +225,9 @@
 
   async function syncProductsFromSupabase() {
     if (!client) {
-      if (window.supabase && typeof window.supabase.createClient === 'function') {
-        client = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+      if (typeof window.createZahraCloudflareClient === 'function') {
+        client = window.createZahraCloudflareClient();
+        window.zahraSupabaseClient = client;
       } else {
         return;
       }
@@ -258,8 +266,8 @@
 
   async function syncWebsiteContentFromSupabase() {
     if (!client) {
-      if (window.supabase && typeof window.supabase.createClient === 'function') {
-        client = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+      if (typeof window.createZahraCloudflareClient === 'function') {
+        client = window.createZahraCloudflareClient();
         window.zahraSupabaseClient = client;
       } else {
         return;
@@ -286,8 +294,8 @@
 
   async function syncCategoriesFromSupabase() {
     if (!client) {
-      if (window.supabase && typeof window.supabase.createClient === 'function') {
-        client = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+      if (typeof window.createZahraCloudflareClient === 'function') {
+        client = window.createZahraCloudflareClient();
         window.zahraSupabaseClient = client;
       } else {
         return;

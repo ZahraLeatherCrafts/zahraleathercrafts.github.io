@@ -28,11 +28,8 @@
 
   function getClient() {
     if (window.zahraSupabaseClient) return window.zahraSupabaseClient;
-    if (window.supabase && typeof window.supabase.createClient === 'function') {
-      window.zahraSupabaseClient = window.supabase.createClient(
-        'https://qzyszxyzgxruhjwexrnn.supabase.co',
-        'sb_publishable_eUdZyIx7UjRg0cBDa3e7Qw_GQUW-cwH'
-      );
+    if (typeof window.createZahraCloudflareClient === 'function') {
+      window.zahraSupabaseClient = window.createZahraCloudflareClient();
       return window.zahraSupabaseClient;
     }
     return null;
