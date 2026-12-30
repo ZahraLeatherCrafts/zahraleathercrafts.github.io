@@ -187,11 +187,76 @@ document.addEventListener('DOMContentLoaded', async () => {
   // 3. Bind search & UI events
   bindSearchEvents();
 
-  // 4. Check pending reviews count badge
+  // 4. Check pending reviews count badge & maintenance mode status
   checkPendingReviewsBadge();
+  loadMaintenanceStatus();
   const ordersSearchInput = document.getElementById('ordersSearchInput');
   if (ordersSearchInput) ordersSearchInput.addEventListener('input', renderOrders);
 });
+
+let isMaintenanceMode = false;
+
+function updateMaintenanceToggleUI(enabled) {
+  isMaintenanceMode = Boolean(enabled);
+  const btn = document.getElementById('maintenanceToggleBtn');
+  if (btn) {
+    btn.classList.toggle('is-active', isMaintenanceMode);
+    btn.setAttribute('aria-pressed', isMaintenanceMode ? 'true' : 'false');
+    const label = btn.querySelector('.maint-label');
+    if (label) label.textContent = isMaintenanceMode ? 'Maintenance ON' : 'Maintenance';
+  }
+  const statusEl = document.querySelector('.app-live-status');
+  if (statusEl) {
+    statusEl.innerHTML = isMaintenanceMode
+      ? '<span class="live-dot" style="background:#d97706;"></span> Maintenance Mode'
+      : '<span class="live-dot"></span> Live Store';
+  }
+}
+
+async function loadMaintenanceStatus() {
+  try {
+    const { data, error } = await supabaseClient
+      .from('website_content')
+      .select('*')
+      .eq('id', 'maintenance_mode')
+      .maybeSingle();
+    if (!error && data) {
+      updateMaintenanceToggleUI(data.image_url === '1' || data.image_url === 'true');
+    } else {
+      updateMaintenanceToggleUI(false);
+    }
+  } catch (err) {
+    console.warn('Could not load maintenance status:', err);
+  }
+}
+
+async function toggleMaintenanceMode() {
+  const btn = document.getElementById('maintenanceToggleBtn');
+  const nextVal = !isMaintenanceMode;
+  if (btn) btn.disabled = true;
+  try {
+    const { error } = await supabaseClient
+      .from('website_content')
+      .upsert({
+        id: 'maintenance_mode',
+        section_name: 'Maintenance Mode',
+        description: 'Toggle temporary storefront maintenance screen',
+        image_url: nextVal ? '1' : '0',
+        default_url: '0',
+        updated_at: new Date().toISOString()
+      });
+    if (error) {
+      showToast('Failed to update maintenance mode: ' + error.message, 'error');
+      return;
+    }
+    updateMaintenanceToggleUI(nextVal);
+    showToast(nextVal ? 'Maintenance page enabled on storefront.' : 'Storefront is now live!', 'success');
+  } catch (err) {
+    showToast('Error updating maintenance mode: ' + err.message, 'error');
+  } finally {
+    if (btn) btn.disabled = false;
+  }
+}
 
 // ─── LOAD PRODUCTS FROM SUPABASE ────────────────────────────────────
 async function loadProducts() {
@@ -3397,7 +3462,7 @@ function renderWebsiteContent() {
   const container = document.getElementById('contentContainer');
   const countEl = document.getElementById('contentCount');
 
-  const visibleItems = allWebsiteContent.filter(item => item.id !== 'homepage_reviews_enabled');
+  const visibleItems = allWebsiteContent.filter(item => item.id !== 'homepage_reviews_enabled' && item.id !== 'maintenance_mode');
   if (countEl) countEl.textContent = `${visibleItems.length} Editable Website Image Locations`;
   if (!container) return;
 

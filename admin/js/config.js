@@ -1,16 +1,11 @@
 /**
- * Zahra Leather Crafts — Supabase Config
- * ------------------------------------------------
- * Fill in YOUR credentials from:
- * Supabase Dashboard → Project Settings → API
- * ------------------------------------------------
+ * Zahra Leather Crafts — Cloudflare Backend Config
  */
 
-const SUPABASE_URL = 'https://qzyszxyzgxruhjwexrnn.supabase.co';
-const SUPABASE_ANON_KEY = 'sb_publishable_eUdZyIx7UjRg0cBDa3e7Qw_GQUW-cwH';
+const CF_API_URL = window.ZAHRA_CF_API_URL || 'https://zahra-api.zahraleathercrafts.workers.dev';
+const CF_R2_PUBLIC_URL = window.ZAHRA_CF_R2_URL || 'https://pub-059977dcc8a34c23a0bf181f25c5cfa0.r2.dev';
 
-const { createClient } = supabase;
-const supabaseClient = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+const supabaseClient = window.createZahraCloudflareClient(CF_API_URL, CF_R2_PUBLIC_URL);
 
-// Storage bucket name (create this in Supabase → Storage)
+// Storage folder/bucket name inside R2
 const STORAGE_BUCKET = 'product-images';
