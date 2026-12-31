@@ -176,33 +176,162 @@
     mainImg.alt = currentProduct.name_en;
 
     const galleryImages = allImages;
+    let activeGalleryIndex = 0;
+    let galleryTransitionTimer = null;
+    let thumbScrollRaf = null;
+
+    const mainImageWrap = mainImg.closest('.product-main-image');
+    const thumbsPrevBtn = document.getElementById('detailThumbsPrevBtn');
+    const thumbsNextBtn = document.getElementById('detailThumbsNextBtn');
+
+    function animateThumbScrollTo(targetLeft, duration) {
+      if (!thumbsRow) return;
+      if (thumbScrollRaf) cancelAnimationFrame(thumbScrollRaf);
+      const startLeft = thumbsRow.scrollLeft;
+      const delta = targetLeft - startLeft;
+      if (Math.abs(delta) < 1) {
+        updateThumbsNavArrows();
+        return;
+      }
+      const startTime = performance.now();
+      const dur = duration || 380;
+      const step = (now) => {
+        const t = Math.min(1, (now - startTime) / dur);
+        const eased = 1 - Math.pow(1 - t, 3);
+        thumbsRow.scrollLeft = startLeft + delta * eased;
+        updateThumbsNavArrows();
+        if (t < 1) {
+          thumbScrollRaf = requestAnimationFrame(step);
+        } else {
+          thumbScrollRaf = null;
+        }
+      };
+      thumbScrollRaf = requestAnimationFrame(step);
+    }
+
+    function updateThumbsNavArrows() {
+      if (!thumbsRow) return;
+      const maxScroll = Math.max(0, thumbsRow.scrollWidth - thumbsRow.clientWidth);
+      const scrollLeft = Math.abs(thumbsRow.scrollLeft);
+      if (thumbsPrevBtn) thumbsPrevBtn.hidden = maxScroll <= 4 || scrollLeft <= 4;
+      if (thumbsNextBtn) thumbsNextBtn.hidden = maxScroll <= 4 || scrollLeft >= maxScroll - 4;
+    }
+
+    function scrollThumbIntoView(idx) {
+      const thumb = thumbsRow.querySelector(`.thumb-item[data-idx="${idx}"]`);
+      if (!thumb) return;
+      const rowRect = thumbsRow.getBoundingClientRect();
+      const thumbRect = thumb.getBoundingClientRect();
+      if (thumbRect.left < rowRect.left + 8) {
+        animateThumbScrollTo(thumbsRow.scrollLeft + (thumbRect.left - rowRect.left - 12), 340);
+      } else if (thumbRect.right > rowRect.right - 8) {
+        animateThumbScrollTo(thumbsRow.scrollLeft + (thumbRect.right - rowRect.right + 12), 340);
+      } else {
+        updateThumbsNavArrows();
+      }
+    }
+
+    function showGalleryIndex(nextIdx, options) {
+      const opts = options || {};
+      if (nextIdx < 0 || nextIdx >= galleryImages.length) return;
+      const prevIdx = activeGalleryIndex;
+      const newSrc = galleryImages[nextIdx];
+      activeGalleryIndex = nextIdx;
+
+      thumbsRow.querySelectorAll('.thumb-item').forEach(function (t, i) {
+        t.classList.toggle('active', i === nextIdx);
+      });
+      const activeThumb = thumbsRow.querySelector(`.thumb-item[data-idx="${nextIdx}"]`);
+      if (activeThumb && activeThumb.dataset.color && colorBox) {
+        colorBox.querySelectorAll('.product-color-swatch').forEach(function (swatch) {
+          swatch.classList.toggle('active', swatch.dataset.color === activeThumb.dataset.color);
+        });
+      }
+
+      scrollThumbIntoView(nextIdx);
+
+      if (opts.instant || prevIdx === nextIdx) {
+        applyDetailMainAttrs(newSrc);
+        mainImg.classList.remove('is-sliding-out-left', 'is-sliding-out-right', 'is-sliding-in-left', 'is-sliding-in-right');
+        return;
+      }
+
+      const goingForward = nextIdx > prevIdx;
+      const outCls = goingForward ? 'is-sliding-out-left' : 'is-sliding-out-right';
+      const inCls = goingForward ? 'is-sliding-in-right' : 'is-sliding-in-left';
+
+      if (galleryTransitionTimer) clearTimeout(galleryTransitionTimer);
+      mainImg.classList.remove('is-sliding-out-left', 'is-sliding-out-right', 'is-sliding-in-left', 'is-sliding-in-right');
+      mainImg.classList.add(outCls);
+
+      galleryTransitionTimer = setTimeout(function () {
+        applyDetailMainAttrs(newSrc);
+        mainImg.classList.remove(outCls);
+        mainImg.classList.add(inCls);
+        void mainImg.offsetWidth;
+        mainImg.classList.remove(inCls);
+      }, 210);
+    }
 
     thumbsRow.innerHTML = galleryImages.map(function (imgSrc, idx) {
       const thumbAttrs = (window.ZahraApp && typeof window.ZahraApp.buildResponsiveImageAttrs === 'function')
         ? window.ZahraApp.buildResponsiveImageAttrs(imgSrc, respMap, '80px')
         : '';
       return `
-        <div class="thumb-item ${idx === 0 ? 'active' : ''}" data-src="${imgSrc}" data-color="${colorForImage[imgSrc] || ''}">
+        <div class="thumb-item ${idx === 0 ? 'active' : ''}" data-idx="${idx}" data-src="${imgSrc}" data-color="${colorForImage[imgSrc] || ''}">
           <img src="${imgSrc}"${thumbAttrs} alt="Thumbnail ${idx + 1}" width="80" height="80" decoding="async" loading="lazy" />
         </div>
       `;
     }).join('');
 
+    thumbsRow.scrollLeft = 0;
+    setTimeout(updateThumbsNavArrows, 120);
+    thumbsRow.onscroll = updateThumbsNavArrows;
+    window.addEventListener('resize', updateThumbsNavArrows);
+
+    if (mainImageWrap && !mainImageWrap.dataset.swipeBound) {
+      mainImageWrap.dataset.swipeBound = '1';
+      let touchStartX = 0;
+      let touchStartY = 0;
+      let swiping = false;
+      mainImageWrap.addEventListener('touchstart', function (e) {
+        if (!e.touches || e.touches.length !== 1) return;
+        touchStartX = e.touches[0].clientX;
+        touchStartY = e.touches[0].clientY;
+        swiping = true;
+      }, { passive: true });
+      mainImageWrap.addEventListener('touchend', function (e) {
+        if (!swiping || !e.changedTouches || !e.changedTouches.length) return;
+        swiping = false;
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        const dy = e.changedTouches[0].clientY - touchStartY;
+        if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy) * 1.2) return;
+        const isRtl = document.documentElement.dir === 'rtl';
+        if (dx < 0) {
+          showGalleryIndex(isRtl ? activeGalleryIndex - 1 : activeGalleryIndex + 1);
+        } else {
+          showGalleryIndex(isRtl ? activeGalleryIndex + 1 : activeGalleryIndex - 1);
+        }
+      }, { passive: true });
+    }
+
+    if (thumbsPrevBtn) {
+      thumbsPrevBtn.onclick = function () {
+        const step = Math.max(180, Math.round(thumbsRow.clientWidth * 0.72));
+        animateThumbScrollTo(thumbsRow.scrollLeft - step, 420);
+      };
+    }
+    if (thumbsNextBtn) {
+      thumbsNextBtn.onclick = function () {
+        const step = Math.max(180, Math.round(thumbsRow.clientWidth * 0.72));
+        animateThumbScrollTo(thumbsRow.scrollLeft + step, 420);
+      };
+    }
+
     thumbsRow.querySelectorAll('.thumb-item').forEach(function (thumb) {
       thumb.addEventListener('click', function () {
-        thumbsRow.querySelectorAll('.thumb-item').forEach(function (t) { t.classList.remove('active'); });
-        thumb.classList.add('active');
-          if (thumb.dataset.color && colorBox) {
-            colorBox.querySelectorAll('.product-color-swatch').forEach(function (swatch) {
-              swatch.classList.toggle('active', swatch.dataset.color === thumb.dataset.color);
-            });
-          }
-        const newSrc = thumb.getAttribute('data-src');
-        mainImg.style.opacity = '0.4';
-        setTimeout(function () {
-          applyDetailMainAttrs(newSrc);
-          mainImg.style.opacity = '1';
-        }, 150);
+        const idx = parseInt(thumb.getAttribute('data-idx'), 10) || 0;
+        showGalleryIndex(idx);
       });
     });
 
@@ -223,9 +352,9 @@
           if (!firstPhoto) return;
           colorBox.querySelectorAll('.product-color-swatch').forEach(b => b.classList.remove('active'));
           button.classList.add('active');
-          thumbsRow.querySelectorAll('.thumb-item').forEach(t => t.classList.toggle('active', t.dataset.src === firstPhoto));
-          mainImg.style.opacity = '0.35';
-          setTimeout(function () { applyDetailMainAttrs(firstPhoto); mainImg.style.opacity = '1'; }, 180);
+          const targetIdx = galleryImages.indexOf(firstPhoto);
+          if (targetIdx >= 0) showGalleryIndex(targetIdx);
+          else applyDetailMainAttrs(firstPhoto);
         });
       });
     }
