@@ -133,7 +133,7 @@
         }
       }
       return '<div class="checkout-summary-item">' +
-        '<img src="' + escapeHtml(item.image || 'assets/images/placeholder-product-bag-01.jpg') + '" class="checkout-summary-thumb" alt="' + escapeHtml(name) + '" />' +
+        '<img src="' + escapeHtml(item.image || 'assets/images/placeholder-product-bag-01.webp') + '" class="checkout-summary-thumb" alt="' + escapeHtml(name) + '" />' +
         '<div class="checkout-summary-info">' +
           '<p class="checkout-item-name">' + escapeHtml(name) + '</p>' +
           (variant ? '<p class="checkout-item-note">' + escapeHtml(variant) + '</p>' : '') +

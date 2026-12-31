@@ -25,7 +25,7 @@ const CATEGORIES = [
     name_ar: "حقائب",
     description_en: "Artisanal shoulder bags, backpacks and totes tailored from full-grain leather.",
     description_ar: "حقائب كتف وظهر وتوت يدوية الصنع من أجود أنواع الجلود الطبيعية.",
-    image: "assets/images/placeholder-category-bags.jpg",
+    image: "assets/images/placeholder-category-bags.webp",
     count: 15
   },
   {
@@ -35,7 +35,7 @@ const CATEGORIES = [
     name_ar: "محافظ وحوامل بطاقات",
     description_en: "Sleek bifold wallets and slim minimalist cardholders with stamped initials.",
     description_ar: "محافظ ثنائية الطي وحوامل بطاقات رفيعة مع حفر الحروف والأسماء.",
-    image: "assets/images/placeholder-category-wallets.jpg",
+    image: "assets/images/placeholder-category-wallets.webp",
     count: 9
   },
   {
@@ -45,7 +45,7 @@ const CATEGORIES = [
     name_ar: "أغلفة جوازات السفر",
     description_en: "Heritage travel covers with custom Arabic calligraphy and gold foil stamping.",
     description_ar: "أغلفة سفر تراثية راقية بتطريز وحفر الخط العربي والرقائق الذهبية.",
-    image: "assets/images/placeholder-category-passports.jpg",
+    image: "assets/images/placeholder-category-passports.webp",
     count: 6
   },
   {
@@ -55,7 +55,7 @@ const CATEGORIES = [
     name_ar: "أحزمة جلد طبيعي",
     description_en: "Full-grain thick leather belts with solid brushed antique brass buckles.",
     description_ar: "أحزمة متينة من الجلد السميك الفاخر بإبزيم نحاسي كلاسيكي عتيق.",
-    image: "assets/images/placeholder-category-belts.jpg",
+    image: "assets/images/placeholder-category-belts.webp",
     count: 5
   },
   {
@@ -65,7 +65,7 @@ const CATEGORIES = [
     name_ar: "تشكيلة رجالي",
     description_en: "Classic men's leather wallets, belts, cardholders, and everyday essentials.",
     description_ar: "محافظ وأحزمة وإكسسوارات رجالية فاخرة من الجلد الطبيعي الخالص.",
-    image: "assets/images/placeholder-category-wallets.jpg",
+    image: "assets/images/placeholder-category-wallets.webp",
     count: 0
   },
   {
@@ -75,7 +75,7 @@ const CATEGORIES = [
     name_ar: "أغلفة المصحف الشريف",
     description_en: "Hand-embossed genuine leather covers featuring intricate Islamic Arabesque motifs.",
     description_ar: "أغلفة جلدية فاخرة محفورة يدويًا بنقوش إسلامية وزخارف أرابيسك أصيلة.",
-    image: "assets/images/placeholder-category-quran.jpg",
+    image: "assets/images/placeholder-category-quran.webp",
     count: 2
   },
   {
@@ -85,7 +85,7 @@ const CATEGORIES = [
     name_ar: "طلبات خاصة وتطريز",
     description_en: "Bespoke gifts, custom dimensions, personalized calligraphy & corporate gifts.",
     description_ar: "تفصيل مخصص بالكامل، هدايا راقية، حفر أسماء وعبارات وخط عربي حسب الطلب.",
-    image: "assets/images/placeholder-category-custom.jpg",
+    image: "assets/images/placeholder-category-custom.webp",
     count: "Bespoke"
   }
 ];
@@ -102,11 +102,11 @@ let PRODUCTS = [
     isFeatured: true,
     tag_en: "Custom Order • Gold-Engraved Logo",
     tag_ar: "طلب خاص • نقش ذهبي للشعار",
-    image: "assets/images/product-symphony-crossbody-01.jpg",
+    image: "assets/images/product-symphony-crossbody-01.webp",
     gallery: [
-      "assets/images/product-symphony-crossbody-01.jpg",
-      "assets/images/product-symphony-crossbody-02.jpg",
-      "assets/images/product-symphony-crossbody-03.jpg"
+      "assets/images/product-symphony-crossbody-01.webp",
+      "assets/images/product-symphony-crossbody-02.webp",
+      "assets/images/product-symphony-crossbody-03.webp"
     ],
     description_en: "A distinguished bespoke crossbody messenger bag handcrafted from rich cognac brown full-grain leather. Originally commissioned as a custom corporate gift for Symphony Travel, this structured bag features a large front flap with an antique brass buckle strap, decorative brass stud and leaf motif details, reinforced corner protectors, a back exterior zip pocket, and an adjustable waxed-thread saddle-stitched strap. The 'Symphony Travel' name is elegantly gold-engraved on the lower front — a testament to Zahra's custom branding craftsmanship.",
     description_ar: "حقيبة كروس مسنجر استثنائية صُنعت كطلب خاص مصنوعة يدويًا من جلد بقر طبيعي فاخر بلون بني كونياك دافئ. نُفذت أصلاً كهدية مؤسسية مخصصة لشركة Symphony Travel، وتتميز بغطاء أمامي كبير مع حزام إبزيم نحاسي عتيق، وزخارف أزرار نحاسية ذهبية وتصميم ورق مميز، ومقويات زوايا جلدية، وجيب خلفي خارجي بسحاب، وحزام جلدي مخيط بغرزة سراجة ومشمع قابل للتعديل. يحمل اسم 'Symphony Travel' منقوشاً بالذهب على الجهة الأمامية السفلية — شهادة على حرفية زهرة في الطباعة المؤسسية المخصصة.",
@@ -127,13 +127,13 @@ let PRODUCTS = [
     isFeatured: true,
     tag_en: "Full-Grain Leather • Antique Brass",
     tag_ar: "جلد طبيعي كامل • إكسسوارات نحاسية عتيقة",
-    image: "assets/images/product-classic-crossbody-01.jpg",
+    image: "assets/images/product-classic-crossbody-01.webp",
     gallery: [
-      "assets/images/product-classic-crossbody-01.jpg",
-      "assets/images/product-classic-crossbody-02.jpg",
-      "assets/images/product-classic-crossbody-03.jpg",
-      "assets/images/product-classic-crossbody-04.jpg",
-      "assets/images/product-classic-crossbody-05.jpg"
+      "assets/images/product-classic-crossbody-01.webp",
+      "assets/images/product-classic-crossbody-02.webp",
+      "assets/images/product-classic-crossbody-03.webp",
+      "assets/images/product-classic-crossbody-04.webp",
+      "assets/images/product-classic-crossbody-05.webp"
     ],
     description_en: "A beautifully crafted full-grain leather crossbody bag in rich cognac brown, featuring a structured front flap with an antique brass buckle closure. Handstitched with precision saddle stitching throughout, this compact yet spacious bag offers a roomy main compartment, an interior front pocket secured by a brass snap button, and a back exterior zip pocket with a solid brass zipper. The adjustable strap ensures all-day comfort. A timeless everyday companion that ages gracefully with character.",
     description_ar: "حقيبة كروس جلدية مصنوعة يدويًا من أجود أنواع الجلد الطبيعي الكامل بلون بني كونياك دافئ. تتميز بغطاء أمامي مهيكل مع إبزيم نحاسي عتيق أنيق، وخياطة سراجة يدوية محكمة في جميع أنحاء الحقيبة. تمنحك فراغًا رحبًا داخليًا وجيبًا أماميًا مثبتًا بزر نحاسي، بالإضافة إلى جيب خلفي بسحاب نحاسي صلب. الحزام قابل للتعديل لراحة طول النهار. رفيق يومي خالد يكتسب طابعًا مميزًا مع الاستخدام.",
@@ -154,11 +154,11 @@ let PRODUCTS = [
     isFeatured: false,
     tag_en: "Hand-Painted • Customizable",
     tag_ar: "رسم يدوي • قابل للتخصيص",
-    image: "assets/images/placeholder-product-bag-01.jpg",
+    image: "assets/images/placeholder-product-bag-01.webp",
     gallery: [
-      "assets/images/placeholder-product-bag-01.jpg",
-      "assets/images/placeholder-hero.jpg",
-      "assets/images/placeholder-category-bags.jpg"
+      "assets/images/placeholder-product-bag-01.webp",
+      "assets/images/placeholder-hero.webp",
+      "assets/images/placeholder-category-bags.webp"
     ],
     description_en: "Our signature artisanal crossbody bag crafted from supple vegetable-tanned cowhide. Features delicate hand-painted turquoise and mustard mandala floral details in the corner, solid antique brass hardware, and an adjustable shoulder strap.",
     description_ar: "حقيبة الكتف التراثية المميزة من زهرة، مصنوعة يدويًا من جلد البقر الطبيعي المدبوغ نباتيًا. تتميز بزخرفة ماندالا نباتية مرسومة يدويًا بدرجات الفيروزي والخردلي مع إبزيم نحاسي عتيق وحزام قابل للتعديل.",
@@ -179,12 +179,12 @@ let PRODUCTS = [
     isFeatured: true,
     tag_en: "Genuine Croco Leather • Beaded Wristlet",
     tag_ar: "جلد تمساح طبيعي • إسوارة خرز أنيقة",
-    image: "assets/images/product-croco-cardholder-01.jpg",
+    image: "assets/images/product-croco-cardholder-01.webp",
     gallery: [
-      "assets/images/product-croco-cardholder-01.jpg",
-      "assets/images/product-croco-cardholder-02.jpg",
-      "assets/images/product-croco-cardholder-03.jpg",
-      "assets/images/product-croco-cardholder-04.jpg"
+      "assets/images/product-croco-cardholder-01.webp",
+      "assets/images/product-croco-cardholder-02.webp",
+      "assets/images/product-croco-cardholder-03.webp",
+      "assets/images/product-croco-cardholder-04.webp"
     ],
     description_en: "Handcrafted luxury cardholder tailored from genuine leather with an elegant crocodile-embossed texture. Features multiple front and back quick-access card slots, a secure snap-button strap, a side-zip cash & coin compartment, and a hand-detailed golden leaf accent. Each piece includes a matching handcrafted beaded wristlet charm with genuine leather tassel and brass ring clasp. Available in 5 exquisite artisan colors: Burgundy, Champagne Beige, Turquoise, Royal Purple, and Pastel Lilac.",
     description_ar: "حامل بطاقات فاخر ومدمج مصنوع يدويًا من الجلد الطبيعي الممتاز بنقشة جلد التمساح (Croco Pattern) الأنيقة. يحتوي على فتحات متعددة للبطاقات البنكية والهوية مع حزام قفل بزر كبس معدني، وجيب جانبي بسحاب للعملات والنقود، ولمسة فنية لورقة شجر ذهبية دقيقة. يأتي كل حامل بطاقات مع إسوارة معصم يدوية من الخرز المتناسق وشرابة جلدية فاخرة وحلقة مفاتيح نحاسية. متوفر بـ ٥ ألوان ساحرة: نبيتي، بيج شامبين، تركواز، بنفسجي ملكي، ولافندر فاتح.",
@@ -205,10 +205,10 @@ let PRODUCTS = [
     isFeatured: true,
     tag_en: "Arabic Calligraphy • Best Gift",
     tag_ar: "خط عربي أصيل • أجمل هدية",
-    image: "assets/images/placeholder-product-passport-01.jpg",
+    image: "assets/images/placeholder-product-passport-01.webp",
     gallery: [
-      "assets/images/placeholder-product-passport-01.jpg",
-      "assets/images/placeholder-category-passports.jpg"
+      "assets/images/placeholder-product-passport-01.webp",
+      "assets/images/placeholder-category-passports.webp"
     ],
     description_en: "A refined travel companion embossed with intricate Arabic calligraphy in antique gold foil. Fitted with a secure brass stud strap, dual passport slots, and card compartments.",
     description_ar: "غلاف سفر أنيق وعصري مزين بخط عربي فاخر ورقائق ذهبية عتيقة. مزود بحزام أمان بإبزيم نحاسي ومساحة لجوازين وبطاقات السفر.",
@@ -229,10 +229,10 @@ let PRODUCTS = [
     isFeatured: true,
     tag_en: "Ancient Hieroglyphic Engraving • Full-Grain Leather",
     tag_ar: "نقوش هيروغليفية فرعونية • جلد طبيعي فاخر",
-    image: "assets/images/product-hieroglyphic-passport-01.jpg",
+    image: "assets/images/product-hieroglyphic-passport-01.webp",
     gallery: [
-      "assets/images/product-hieroglyphic-passport-01.jpg",
-      "assets/images/product-hieroglyphic-passport-02.jpg"
+      "assets/images/product-hieroglyphic-passport-01.webp",
+      "assets/images/product-hieroglyphic-passport-02.webp"
     ],
     description_en: "A heritage handcrafted passport cover made from rich cognac tan vegetable-tanned leather. Featuring authentic Ancient Egyptian hieroglyphic inscriptions deeply engraved across the exterior, hand-stitched durable borders, internal card slots, cash slip compartment, and a secure snap-button closure strap. Perfect travel companion celebrating Egyptian civilization and artisanal craftsmanship.",
     description_ar: "غلاف جواز سفر تراثي فاخر مصنوع يدويًا من جلد البقر الطبيعي المدبوغ نباتيًا بلون تان هافان دافئ. يتميز بنقوش وزخارف هيروغليفية فرعونية أصيلة محفورة بعناية على كامل الغلاف الخارجي، مع خياطة يدوية متينة بخيوط مشمعة، وفتحات داخلية مخصصة للبطاقات البنكية وتذاكر السفر، وقفل بحزام وزر كبس نحاسي آمن.",
@@ -253,11 +253,11 @@ let PRODUCTS = [
     isFeatured: true,
     tag_en: "Tan · Burgundy · Black • Choose Your Color",
     tag_ar: "تان · نبيتي · أسود • اختر لونك",
-    image: "assets/images/product-hieroglyphic-passport-tan-01.jpg",
+    image: "assets/images/product-hieroglyphic-passport-tan-01.webp",
     gallery: [
-      "assets/images/product-hieroglyphic-passport-tan-01.jpg",
-      "assets/images/product-hieroglyphic-passport-red-01.jpg",
-      "assets/images/product-hieroglyphic-passport-black-01.jpg"
+      "assets/images/product-hieroglyphic-passport-tan-01.webp",
+      "assets/images/product-hieroglyphic-passport-red-01.webp",
+      "assets/images/product-hieroglyphic-passport-black-01.webp"
     ],
     description_en: "A handcrafted full-grain leather passport cover engraved with authentic Ancient Egyptian hieroglyphic inscriptions across the entire surface. Each piece is individually embossed, hand-stitched with waxed linen thread, and finished with a secure snap-button strap. Available in three striking colorways: warm Tan/Cognac, deep Burgundy, and classic Black — all celebrating Egypt's timeless pharaonic heritage.",
     description_ar: "غلاف جواز سفر فاخر مصنوع يدويًا من الجلد الطبيعي الفاخر، محفور بنقوش هيروغليفية فرعونية أصيلة على كامل سطحه. كل قطعة مطبوعة بالبسمة يدويًا، مخيطة بخيط شمع كتاني متين، ومزودة بحزام إغلاق بزر كبس آمن. متوفر بثلاثة ألوان مميزة: تان/كونياك الدافئ، النبيتي العميق، والأسود الكلاسيكي — احتفاءً بالتراث الفرعوني الخالد لمصر.",
@@ -278,10 +278,10 @@ let PRODUCTS = [
     isFeatured: true,
     tag_en: "Solid Antique Brass • Lifetime Quality",
     tag_ar: "إبزيم نحاسي عتيق • يدوم لسنوات",
-    image: "assets/images/placeholder-product-belt-01.jpg",
+    image: "assets/images/placeholder-product-belt-01.webp",
     gallery: [
-      "assets/images/placeholder-product-belt-01.jpg",
-      "assets/images/placeholder-category-belts.jpg"
+      "assets/images/placeholder-product-belt-01.webp",
+      "assets/images/placeholder-category-belts.webp"
     ],
     description_en: "Cut from heavy 3.8mm vegetable-tanned leather harness strips. Beveled and burnished by hand with beeswax for silky edges, secured with a solid cast brass buckle.",
     description_ar: "حزام مصنوع من شرائح جلدية سميكة ٣.٨ مم مدبوغة نباتياً. الحواف مصقولة يدوياً بشمع العسل الطبيعي لإعطاء ملمس فائق النعومة، مع إبزيم نحاسي أصيل.",
@@ -302,10 +302,10 @@ let PRODUCTS = [
     isFeatured: true,
     tag_en: "Hand-Embossed • Keepsake",
     tag_ar: "نقش إسلامي يدوي • إهداء فاخر",
-    image: "assets/images/placeholder-product-quran-01.jpg",
+    image: "assets/images/placeholder-product-quran-01.webp",
     gallery: [
-      "assets/images/placeholder-product-quran-01.jpg",
-      "assets/images/placeholder-category-quran.jpg"
+      "assets/images/placeholder-product-quran-01.webp",
+      "assets/images/placeholder-category-quran.webp"
     ],
     description_en: "An exquisite tribute to Islamic leather craftsmanship. Deeply blind-embossed with traditional geometric floral arches, soft interior velvet lining, and a golden silk ribbon bookmark.",
     description_ar: "تحفة فنية تحتفي بالتراث الإسلامي للمصنوعات الجلدية. نقش غائر عالي الدقة لزخارف المحراب والأرابيسك، مع بطانة داخلية ناعمة وشريط حريري ذهبي كفاصل للمصحف.",
@@ -326,10 +326,10 @@ let PRODUCTS = [
     isFeatured: false,
     tag_en: "Spacious • Everyday Luxury",
     tag_ar: "سعة مريحة • فخامة يومية",
-    image: "assets/images/placeholder-product-backpack-01.jpg",
+    image: "assets/images/placeholder-product-backpack-01.webp",
     gallery: [
-      "assets/images/placeholder-product-backpack-01.jpg",
-      "assets/images/placeholder-hero.jpg"
+      "assets/images/placeholder-product-backpack-01.webp",
+      "assets/images/placeholder-hero.webp"
     ],
     description_en: "Handcrafted everyday leather backpack with reinforced padded straps, laptop compartment, exterior quick-access pockets, and hand-stitched stress points.",
     description_ar: "حقيبة ظهر جلدية متكاملة للاستخدام اليومي، مع حمالات كتف مبطنة وقسم مخصص للابتوب وجيوب أمامية سهلة الوصول مع تقوية الخياطة اليدوية.",
@@ -351,12 +351,12 @@ let PRODUCTS = [
     isFeatured: false,
     tag_en: "Made to Order • Hand-Painted",
     tag_ar: "تنفيذ حسب الطلب • رسم يدوي",
-    image: "assets/images/product-owl-tote-01.jpg",
+    image: "assets/images/product-owl-tote-01.webp",
     gallery: [
-      "assets/images/product-owl-tote-01.jpg",
-      "assets/images/product-owl-tote-02.jpg",
-      "assets/images/product-owl-tote-03.jpg",
-      "assets/images/product-owl-tote-04.jpg"
+      "assets/images/product-owl-tote-01.webp",
+      "assets/images/product-owl-tote-02.webp",
+      "assets/images/product-owl-tote-03.webp",
+      "assets/images/product-owl-tote-04.webp"
     ],
     description_en: "A structured black leather tote crafted by hand and finished with a playful hand-painted owl illustration. Features long shoulder handles, a front artwork panel, secure zip compartments, and a durable lined interior for everyday essentials.",
     description_ar: "حقيبة توت سوداء بهيكل متين مصنوعة يدويًا من الجلد، ومزينة برسمة بومة ملونة مرسومة يدويًا. تتميز بحمالات كتف طويلة، وواجهة فنية، وجيوب آمنة بسحّاب، وبطانة داخلية متينة للاستخدام اليومي.",
@@ -378,11 +378,11 @@ let PRODUCTS = [
     isFeatured: true,
     tag_en: "Custom Order • Bespoke Edition",
     tag_ar: "طلب خاص • إصدار مخصص",
-    image: "assets/images/product-symphony-backpack-01.jpg",
+    image: "assets/images/product-symphony-backpack-01.webp",
     gallery: [
-      "assets/images/product-symphony-backpack-01.jpg",
-      "assets/images/product-symphony-backpack-02.jpg",
-      "assets/images/product-symphony-backpack-03.jpg"
+      "assets/images/product-symphony-backpack-01.webp",
+      "assets/images/product-symphony-backpack-02.webp",
+      "assets/images/product-symphony-backpack-03.webp"
     ],
     description_en: "A distinguished bespoke travel backpack handcrafted from rich slate-blue genuine full-grain leather. Crafted with solid brass hardware, double front utility buckle pockets, drawstring top closure with embossed flap, and a tailored flat back with laptop sizing compatibility. Originally customized for Symphony Travel with precision blind embossing.",
     description_ar: "حقيبة ظهر سفر استثنائية صُنعت كطلب خاص وتفصيل يدوي من أجود أنواع جلد البقر الطبيعي المدبوغ بلون أزرق رمادي مميز. مزودة بإكسسوارات نحاسية عتيقة، وجيبين أماميين بأبازيم أنيقة، وحبل شد جلدي مع غطاء علوي منقوش، وظهر مستوٍ متين متوافق مع مقاسات أجهزة اللابتوب. نُفذت كإصدار خاص لـ Symphony Travel مع حفر غائر دقيق للشعار.",
@@ -403,12 +403,12 @@ let PRODUCTS = [
     isFeatured: true,
     tag_en: "Pebbled Full-Grain Leather • Organizer Interior",
     tag_ar: "جلد طبيعي محبب • تقسيم داخلي منظم",
-    image: "assets/images/product-pebble-tote-01.jpg",
+    image: "assets/images/product-pebble-tote-01.webp",
     gallery: [
-      "assets/images/product-pebble-tote-01.jpg",
-      "assets/images/product-pebble-tote-02.jpg",
-      "assets/images/product-pebble-tote-03.jpg",
-      "assets/images/product-pebble-tote-04.jpg"
+      "assets/images/product-pebble-tote-01.webp",
+      "assets/images/product-pebble-tote-02.webp",
+      "assets/images/product-pebble-tote-03.webp",
+      "assets/images/product-pebble-tote-04.webp"
     ],
     description_en: "An impeccably crafted daily shoulder tote made from rich espresso brown pebbled full-grain leather. Designed with sturdy long shoulder straps accented by antique brass hardware, an easy-access front slip pocket with curved cut-out detail, and an exterior zippered back pocket. The thoughtfully organized lined interior features multiple compartments, an inner zip pocket, and a central padded zip divider to secure your essentials with everyday elegance.",
     description_ar: "حقيبة توت وكتف يومية فائقة الأناقة والعملية، مصنوعة يدويًا من جلد البقر الطبيعي المحبب بلون بني إسبريسو غني. مصممة بحمالات كتف متينة ومريحة مع حلية معدنية نحاسية راقية، وجيب أمامي سريع الوصول بتفصيلة دائرية أنيقة، بالإضافة إلى جيب خلفي خارجي بسحاب أمان. تتميز بمساحة داخلية منظمة بعناية مع بطانة ناعمة، وجيوب متعددة، وقاطع وسطي مبطن بسحاب لتنظيم كافة مستلزماتك اليومية.",
@@ -429,10 +429,10 @@ let PRODUCTS = [
     isFeatured: false,
     tag_en: "Custom Sizing • Felt Padded",
     tag_ar: "تفصيل حسب مقاس جهازك • مبطن باللباد",
-    image: "assets/images/placeholder-product-laptop-01.jpg",
+    image: "assets/images/placeholder-product-laptop-01.webp",
     gallery: [
-      "assets/images/placeholder-product-laptop-01.jpg",
-      "assets/images/placeholder-category-wallets.jpg"
+      "assets/images/placeholder-product-laptop-01.webp",
+      "assets/images/placeholder-category-wallets.webp"
     ],
     description_en: "A tailored protective sleeve for MacBook and laptops. Lined with soft merino wool felt and finished with contrasting saddle stitching and custom engraved initials.",
     description_ar: "جراب أنيق لحماية أجهزة الماك بوك واللابتوب، مبطن بلباد صوف ناعم ومخيط بغرزة السراجة اليدوية مع إمكانية حفر الاسم أو الشعار.",
@@ -453,10 +453,10 @@ let PRODUCTS = [
     isFeatured: false,
     tag_en: "Custom Name Tag • Perfect Add-on",
     tag_ar: "حفر الاسم على النحاس • إضافة مميزة",
-    image: "assets/images/placeholder-product-keychain-01.jpg",
+    image: "assets/images/placeholder-product-keychain-01.webp",
     gallery: [
-      "assets/images/placeholder-product-keychain-01.jpg",
-      "assets/images/placeholder-category-belts.jpg"
+      "assets/images/placeholder-product-keychain-01.webp",
+      "assets/images/placeholder-category-belts.webp"
     ],
     description_en: "Durable hand-braided leather lanyard attached to a heavy solid brass swivel clasp and an engraved brass monogram charm.",
     description_ar: "ميدالية مفاتيح متينة من الجلد المجدول يدويًا مع حلقة نحاسية دوارة وقرص نحاسي محفور عليه الاسم أو الحرف المطلوب.",
@@ -478,8 +478,8 @@ let PRODUCTS = [
     isFeatured: false,
     tag_en: "Vintage Style • Customizable",
     tag_ar: "طراز عتيق • قابل للتخصيص",
-    image: "assets/images/placeholder-product-bag-01.jpg",
-    gallery: ["assets/images/placeholder-product-bag-01.jpg", "assets/images/placeholder-hero.jpg"],
+    image: "assets/images/placeholder-product-bag-01.webp",
+    gallery: ["assets/images/placeholder-product-bag-01.webp", "assets/images/placeholder-hero.webp"],
     description_en: "A spacious vintage satchel crafted from aged full-grain leather with antique brass buckles and dual front pockets.",
     description_ar: "حقيبة ساتشل عتيقة واسعة مصنوعة من الجلد الطبيعي المعتق مع إبزيم نحاسي وجيوب أمامية مزدوجة.",
     dimensions_en: "32 cm x 25 cm x 10 cm",
@@ -499,8 +499,8 @@ let PRODUCTS = [
     isFeatured: true,
     tag_en: "Professional • Laptop Ready",
     tag_ar: "مهني • ملائم للابتوب",
-    image: "assets/images/placeholder-product-bag-01.jpg",
-    gallery: ["assets/images/placeholder-product-bag-01.jpg"],
+    image: "assets/images/placeholder-product-bag-01.webp",
+    gallery: ["assets/images/placeholder-product-bag-01.webp"],
     description_en: "Designed for professionals, featuring dedicated padded laptop space, secure brass locks, and comfortable handle.",
     description_ar: "مصممة للمحترفين، وتضم مساحة مبطنة مخصصة للابتوب وأقفال نحاسية آمنة ومقبض مريح.",
     dimensions_en: "38 cm x 28 cm x 9 cm",
@@ -520,8 +520,8 @@ let PRODUCTS = [
     isFeatured: false,
     tag_en: "Spacious • Everyday Elegance",
     tag_ar: "واسعة • أناقة يومية",
-    image: "assets/images/placeholder-product-bag-01.jpg",
-    gallery: ["assets/images/placeholder-product-bag-01.jpg"],
+    image: "assets/images/placeholder-product-bag-01.webp",
+    gallery: ["assets/images/placeholder-product-bag-01.webp"],
     description_en: "An elegant daily tote bag with reinforced handles, interior zip pocket, and spacious compartment.",
     description_ar: "حقيبة توت يومية أنيقة مع مقابض معززة وجيب داخلي بسحاب ومساحة واسعة.",
     dimensions_en: "35 cm x 30 cm x 12 cm",
@@ -541,8 +541,8 @@ let PRODUCTS = [
     isFeatured: false,
     tag_en: "Compact • Chic",
     tag_ar: "صغيرة ومميزة • أنيقة",
-    image: "assets/images/placeholder-product-bag-01.jpg",
-    gallery: ["assets/images/placeholder-product-bag-01.jpg"],
+    image: "assets/images/placeholder-product-bag-01.webp",
+    gallery: ["assets/images/placeholder-product-bag-01.webp"],
     description_en: "A stylish compact saddle bag featuring curved flap closure and solid brass magnetic snap.",
     description_ar: "حقيبة سادل أنيقة ومدمجة تتميز بغطاء منحني وإغلاق مغناطيسي نحاسي صلب.",
     dimensions_en: "21 cm x 18 cm x 6 cm",
@@ -562,8 +562,8 @@ let PRODUCTS = [
     isFeatured: false,
     tag_en: "Ultra Slim • Quick Access",
     tag_ar: "نحيف للغاية • وصول سريع",
-    image: "assets/images/placeholder-product-wallet-01.jpg",
-    gallery: ["assets/images/placeholder-product-wallet-01.jpg"],
+    image: "assets/images/placeholder-product-wallet-01.webp",
+    gallery: ["assets/images/placeholder-product-wallet-01.webp"],
     description_en: "Designed for minimalists, holding up to 6 cards and cash fold with easy thumb push slot.",
     description_ar: "مصمم لأصحاب الذوق البسيط، يتسع لـ ٦ بطاقات ونقود مطوية مع فتحة إبهام لسهولة الاستخدام.",
     dimensions_en: "10 cm x 7 cm",
@@ -583,8 +583,8 @@ let PRODUCTS = [
     isFeatured: false,
     tag_en: "Secure Zip • Multi-Slot",
     tag_ar: "سحاب آمن • فتحات متعددة",
-    image: "assets/images/placeholder-product-wallet-01.jpg",
-    gallery: ["assets/images/placeholder-product-wallet-01.jpg"],
+    image: "assets/images/placeholder-product-wallet-01.webp",
+    gallery: ["assets/images/placeholder-product-wallet-01.webp"],
     description_en: "Secure zip-around closure with 8 card slots, coin compartment, and dual cash dividers.",
     description_ar: "إغلاق محكم بسحاب يحيط بالمحفظة مع ٨ فتحات للبطاقات، جيب للعملات المعدنية، وقسمين للنقود.",
     dimensions_en: "19 cm x 10 cm",
@@ -604,8 +604,8 @@ let PRODUCTS = [
     isFeatured: false,
     tag_en: "Travel Essential • Spacious",
     tag_ar: "أساسي للسفر • واسعة",
-    image: "assets/images/placeholder-product-wallet-01.jpg",
-    gallery: ["assets/images/placeholder-product-wallet-01.jpg"],
+    image: "assets/images/placeholder-product-wallet-01.webp",
+    gallery: ["assets/images/placeholder-product-wallet-01.webp"],
     description_en: "All-in-one travel organizer for passport, boarding passes, cards, and currency.",
     description_ar: "منظم سفر متكامل لجواز السفر، تذاكر الطيران، البطاقات، والعملات.",
     dimensions_en: "15 cm x 11 cm",
@@ -625,8 +625,8 @@ let PRODUCTS = [
     isFeatured: false,
     tag_en: "Tri-Fold • High Capacity",
     tag_ar: "ثلاثية الطي • سعة عالية",
-    image: "assets/images/placeholder-product-wallet-01.jpg",
-    gallery: ["assets/images/placeholder-product-wallet-01.jpg"],
+    image: "assets/images/placeholder-product-wallet-01.webp",
+    gallery: ["assets/images/placeholder-product-wallet-01.webp"],
     description_en: "Traditional tri-fold design offering maximum storage capacity with ID window and card pockets.",
     description_ar: "تصميم تقليدي ثلاثي الطي يوفر أقصى سعة تخزين مع نافذة للبطاقة الشخصية وجيوب للبطاقات.",
     dimensions_en: "11 cm x 9.5 cm (folded)",
@@ -646,11 +646,11 @@ let PRODUCTS = [
     isFeatured: true,
     tag_en: "Hand-Painted • Multi-Color • Choose Your Style",
     tag_ar: "رسم يدوي • ألوان متعددة • اختر تصميمك",
-    image: "assets/images/product-mandala-wallet-01.jpg",
+    image: "assets/images/product-mandala-wallet-01.webp",
     gallery: [
-      "assets/images/product-mandala-wallet-01.jpg",
-      "assets/images/product-mandala-wallet-02.jpg",
-      "assets/images/product-mandala-wallet-03.jpg"
+      "assets/images/product-mandala-wallet-01.webp",
+      "assets/images/product-mandala-wallet-02.webp",
+      "assets/images/product-mandala-wallet-03.webp"
     ],
     description_en: "A stunning collection of handcrafted leather wallets adorned with vibrant hand-painted mandala and floral motifs. Each wallet is individually crafted from smooth full-grain leather and decorated with a unique carved and painted artwork panel — featuring intricate patterns in turquoise, coral, amber, and green. Available in multiple styles and colors: Mandala on Cognac, Mandala on Red, Mandala on Green, and Hand-Painted Calla Lily on Cognac. A wearable piece of art that makes the perfect gift.",
     description_ar: "مجموعة رائعة من المحافظ الجلدية المصنوعة يدويًا والمزيّنة بزخارف ماندالا وزهور حيّة مرسومة بالألوان. كل محفظة مصنوعة بشكل فردي من الجلد الطبيعي الناعم ومزيّنة بلوحة فنية منقوشة ومصبوغة يدويًا بألوان التركواز والمرجاني والعنبر والأخضر. متوفرة بأنماط وألوان متعددة: ماندالا على كونياك، ماندالا على أحمر، ماندالا على أخضر، وزنبق كالا على كونياك. تحفة فنية ترتديها، وهدية مثالية لكل من تحب.",
@@ -671,8 +671,8 @@ let PRODUCTS = [
     isFeatured: false,
     tag_en: "Gold Foil • Luxury",
     tag_ar: "رقائق ذهبية • فخامة",
-    image: "assets/images/placeholder-product-passport-01.jpg",
-    gallery: ["assets/images/placeholder-product-passport-01.jpg"],
+    image: "assets/images/placeholder-product-passport-01.webp",
+    gallery: ["assets/images/placeholder-product-passport-01.webp"],
     description_en: "Luxury travel cover accented with gold foil stamped border patterns and custom name.",
     description_ar: "غلاف سفر فاخر مزين بإطارات مزخرفة بالرقائق الذهبية المحفورة واسم مخصص.",
     dimensions_en: "14 cm x 10 cm",
@@ -692,8 +692,8 @@ let PRODUCTS = [
     isFeatured: false,
     tag_en: "Rugged • Durable",
     tag_ar: "متين • عملي للرحلات",
-    image: "assets/images/placeholder-product-passport-01.jpg",
-    gallery: ["assets/images/placeholder-product-passport-01.jpg"],
+    image: "assets/images/placeholder-product-passport-01.webp",
+    gallery: ["assets/images/placeholder-product-passport-01.webp"],
     description_en: "Rugged distressed leather passport holder designed to withstand worldly travels.",
     description_ar: "غلاف جواز سفر من الجلد المعتق المصمم ليتحمل السفر والرحلات الطويلة.",
     dimensions_en: "14 cm x 10 cm",
@@ -713,8 +713,8 @@ let PRODUCTS = [
     isFeatured: false,
     tag_en: "Pharaonic Motif • Unique",
     tag_ar: "نقش فرعوني • فريد",
-    image: "assets/images/placeholder-product-passport-01.jpg",
-    gallery: ["assets/images/placeholder-product-passport-01.jpg"],
+    image: "assets/images/placeholder-product-passport-01.webp",
+    gallery: ["assets/images/placeholder-product-passport-01.webp"],
     description_en: "Embossed with ancient Egyptian symbolic motifs alongside secure passport slot pockets.",
     description_ar: "مشهور بالزخارف والرموز المصرية القديمة مع جيوب آمنة لحفظ جواز السفر.",
     dimensions_en: "14 cm x 10 cm",
@@ -734,8 +734,8 @@ let PRODUCTS = [
     isFeatured: false,
     tag_en: "Simple • Lightweight",
     tag_ar: "بسيط • خفيف الوزن",
-    image: "assets/images/placeholder-product-passport-01.jpg",
-    gallery: ["assets/images/placeholder-product-passport-01.jpg"],
+    image: "assets/images/placeholder-product-passport-01.webp",
+    gallery: ["assets/images/placeholder-product-passport-01.webp"],
     description_en: "A lightweight, slip-on leather passport cover with zero bulk and clean saddle stitching.",
     description_ar: "غلاف جواز سفر جلدي خفيف الوزن وسهل الانزلاق بدون إضافات سميكة مع خياطة سراجة نظيفة.",
     dimensions_en: "13.5 cm x 9.5 cm",
@@ -755,8 +755,8 @@ let PRODUCTS = [
     isFeatured: false,
     tag_en: "Extra Thick • Heavy Duty",
     tag_ar: "سميك للغاية • شديد التحمل",
-    image: "assets/images/placeholder-product-belt-01.jpg",
-    gallery: ["assets/images/placeholder-product-belt-01.jpg"],
+    image: "assets/images/placeholder-product-belt-01.webp",
+    gallery: ["assets/images/placeholder-product-belt-01.webp"],
     description_en: "Crafted from 4mm thick bridle leather with heavy-duty roller buckle and screw rivets.",
     description_ar: "مصنوع من جلد بريدل سميك بقوة ٤ مم مع إبزيم دوار شديد التحمل ومسامير تثبيت.",
     dimensions_en: "4 cm width, custom length",
@@ -776,8 +776,8 @@ let PRODUCTS = [
     isFeatured: false,
     tag_en: "Sleek • Formal & Casual",
     tag_ar: "أنيق • رسمي وكاجوال",
-    image: "assets/images/placeholder-product-belt-01.jpg",
-    gallery: ["assets/images/placeholder-product-belt-01.jpg"],
+    image: "assets/images/placeholder-product-belt-01.webp",
+    gallery: ["assets/images/placeholder-product-belt-01.webp"],
     description_en: "A sleeker 3cm width belt suitable for both formal trousers and casual denim.",
     description_ar: "حزام بعرض ٣ سم أنيق مناسب للسراويل الرسمية والجينز الكاجوال.",
     dimensions_en: "3 cm width, custom length",
@@ -797,8 +797,8 @@ let PRODUCTS = [
     isFeatured: false,
     tag_en: "Solid Brass • Hand Burnished",
     tag_ar: "نحاس صلب • مصقول يدويًا",
-    image: "assets/images/placeholder-product-belt-01.jpg",
-    gallery: ["assets/images/placeholder-product-belt-01.jpg"],
+    image: "assets/images/placeholder-product-belt-01.webp",
+    gallery: ["assets/images/placeholder-product-belt-01.webp"],
     description_en: "Hand-burnished edges with beeswax and fitted with a solid cast brass buckle.",
     description_ar: "حواف مصقولة يدويًا بشمع العسل ومزودة بإبزيم نحاسي أصيل مصبوب.",
     dimensions_en: "3.5 cm width, custom length",
@@ -818,8 +818,8 @@ let PRODUCTS = [
     isFeatured: false,
     tag_en: "Double Stitched • Oiled",
     tag_ar: "خياطة مزدوجة • معالج بالزيوت",
-    image: "assets/images/placeholder-product-belt-01.jpg",
-    gallery: ["assets/images/placeholder-product-belt-01.jpg"],
+    image: "assets/images/placeholder-product-belt-01.webp",
+    gallery: ["assets/images/placeholder-product-belt-01.webp"],
     description_en: "Featured with decorative dual saddle stitching along the borders and oiled finish.",
     description_ar: "يتميز بغرز سراجة مزدوجة مزخرفة على طول الحواف ولمسات نهائية معالجة بالزيوت.",
     dimensions_en: "3.5 cm width, custom length",
@@ -839,8 +839,8 @@ let PRODUCTS = [
     isFeatured: true,
     tag_en: "Velvet Lining • Gold Embossed",
     tag_ar: "بطانة مخملية • نقش ذهبي",
-    image: "assets/images/golden-arabesque-velvet.jpg",
-    gallery: ["assets/images/golden-arabesque-velvet.jpg"],
+    image: "assets/images/golden-arabesque-velvet.webp",
+    gallery: ["assets/images/golden-arabesque-velvet.webp"],
     description_en: "Exquisite Quran cover combining genuine leather exterior with rich velvet interior and gold arabesque stamping.",
     description_ar: "غلاف مصحف فاخر يجمع بين الجلد الطبيعي الخارجي والبطانة المخملية الغنية مع ختم الأرابيسك الذهبي.",
     dimensions_en: "Standard & Large sizes available",
@@ -861,14 +861,14 @@ let PRODUCTS = [
     isFeatured: true,
     tag_en: "Full-Grain Leather • Antique Brass",
     tag_ar: "جلد طبيعي فاخر • إكسسوارات نحاسية",
-    image: "assets/images/product-crossbody-dark-01.jpg",
+    image: "assets/images/product-crossbody-dark-01.webp",
     gallery: [
-      "assets/images/product-crossbody-dark-01.jpg",
-      "assets/images/product-crossbody-dark-02.jpg",
-      "assets/images/product-crossbody-dark-03.jpg",
-      "assets/images/product-crossbody-dark-04.jpg",
-      "assets/images/product-crossbody-dark-05.jpg",
-      "assets/images/product-crossbody-dark-06.jpg"
+      "assets/images/product-crossbody-dark-01.webp",
+      "assets/images/product-crossbody-dark-02.webp",
+      "assets/images/product-crossbody-dark-03.webp",
+      "assets/images/product-crossbody-dark-04.webp",
+      "assets/images/product-crossbody-dark-05.webp",
+      "assets/images/product-crossbody-dark-06.webp"
     ],
     description_en: "A beautifully structured crossbody bag handcrafted from rich dark burgundy full-grain leather. Features a front flap pocket with an elegant tab-and-bar antique brass closure, a back zip pocket, adjustable crossbody strap with solid brass hardware, and a spacious interior. The deep ombre burgundy-to-black tone adds a luxurious depth to this everyday statement piece.",
     description_ar: "حقيبة كروس هيكلية أنيقة مصنوعة يدويًا من جلد طبيعي فاخر بلون بني داكن عنابي عميق. تتميز بجيب أمامي بغطاء مع إغلاق بمزلاج نحاسي عتيق أنيق، وجيب خلفي بسحاب، وحزام كروس قابل للتعديل مع إكسسوارات نحاسية صلبة. اللون التدرجي العميق من العنابي إلى الأسود يمنح هذه القطعة اليومية عمقاً وفخامة استثنائية.",
@@ -889,12 +889,12 @@ let PRODUCTS = [
     isFeatured: true,
     tag_en: "Hand-Engraved Arabesque • Navy Full-Grain",
     tag_ar: "زخرفة أرابيسك يدوية • جلد نيلي طبيعي",
-    image: "assets/images/product-navy-crossbody-01.jpg",
+    image: "assets/images/product-navy-crossbody-01.webp",
     gallery: [
-      "assets/images/product-navy-crossbody-01.jpg",
-      "assets/images/product-navy-crossbody-02.jpg",
-      "assets/images/product-navy-crossbody-03.jpg",
-      "assets/images/product-navy-crossbody-04.jpg"
+      "assets/images/product-navy-crossbody-01.webp",
+      "assets/images/product-navy-crossbody-02.webp",
+      "assets/images/product-navy-crossbody-03.webp",
+      "assets/images/product-navy-crossbody-04.webp"
     ],
     description_en: "A stunning handcrafted crossbody bag in rich navy blue full-grain leather, adorned with an intricately hand-engraved arabesque mandala panel on the front flap. Features antique brass hardware including an ornate buckle closure and adjustable strap, a back exterior zip pocket with an engraved brand logo, and a spacious interior with card slots and a secure snap-button compartment. The beautiful arabesque medallion is carved and highlighted in warm golden tones — a true wearable work of art.",
     description_ar: "حقيبة كروس استثنائية مصنوعة يدويًا من الجلد الطبيعي الفاخر بلون أزرق نيلي غامق، مزيّنة بلوحة أرابيسك ماندالا منقوشة يدويًا بتفاصيل ذهبية دافئة على الغطاء الأمامي. تتميز بإكسسوارات نحاسية عتيقة راقية مع إبزيم زخرفي أنيق وحزام قابل للتعديل، وجيب خلفي بسحاب مع نقش شعار العلامة بالخط العربي، ومساحة داخلية واسعة مع فتحات بطاقات وجيب أمامي بزر كبس آمن. تحفة فنية ترتديها كل يوم.",
@@ -915,9 +915,9 @@ let PRODUCTS = [
     isFeatured: true,
     tag_en: "Vegetable-Tanned • Handstitched • Charm Included",
     tag_ar: "مدبوغة نباتياً • خياطة يدوية • تعليقة مميزة مرفقة",
-    image: "assets/images/product-mushroom-saddle-bag-01.jpg",
+    image: "assets/images/product-mushroom-saddle-bag-01.webp",
     gallery: [
-      "assets/images/product-mushroom-saddle-bag-01.jpg"
+      "assets/images/product-mushroom-saddle-bag-01.webp"
     ],
     description_en: "A beautifully crafted cognac tan vegetable-tanned leather saddle crossbody bag, handstitched throughout with contrasting cream waxed thread. Features a structured curved flap with an interwoven leather tab-and-ring closure, a solid antique brass buckle strap, and an adjustable crossbody shoulder strap. Comes complete with a handcrafted turquoise leather mushroom charm with a fringe tassel dangling from a solid brass O-ring — a playful, one-of-a-kind detail that sets this piece apart.",
     description_ar: "حقيبة ساديل كروس أنيقة مصنوعة يدويًا من جلد طبيعي مدبوغ نباتياً بلون كونياك دافئ، مخيطة بالكامل بخيوط شمعية كريمية متباينة. تتميز بغطاء منحني هيكلي مع إغلاق جلدي مبتكر بحلقة وعروة، وحزام أمامي بإبزيم نحاسي عتيق، وحزام كروس قابل للتعديل. تأتي مع تعليقة فطر جلدية يدوية باللون الفيروزي مع شرابة جلدية أنيقة معلقة على حلقة نحاسية صلبة.",
@@ -938,10 +938,10 @@ let PRODUCTS = [
     isFeatured: true,
     tag_en: "Hand-Appliqué Floral • Zip Coin Pocket • ID Window",
     tag_ar: "زهور جلدية يدوية • جيب سحاب • نافذة هوية",
-    image: "assets/images/product-floral-wallet-01.jpg",
+    image: "assets/images/product-floral-wallet-01.webp",
     gallery: [
-      "assets/images/product-floral-wallet-01.jpg",
-      "assets/images/product-floral-wallet-02.jpg"
+      "assets/images/product-floral-wallet-01.webp",
+      "assets/images/product-floral-wallet-02.webp"
     ],
     description_en: "A beautifully handcrafted compact wallet in rich burgundy full-grain leather, adorned with a hand-cut and hand-stitched leather floral appliqué — featuring teal feather-shaped leaves and a layered red and white flower blossom. The wallet opens to reveal a highly organized interior: multiple card slots, a clear ID window, a cash compartment, and a secure antique brass zip coin pocket with a matching leather tassel pull. The Zahra brand mark is embossed on the interior. Comes packaged in a Zahra Leather Crafts gift bag.",
     description_ar: "محفظة مدمجة راقية مصنوعة يدويًا من الجلد الطبيعي الفاخر بلون نبيتي غني، مزيّنة بزخرفة زهور جلدية مقصوصة ومخيطة يدويًا — تتضمن أوراق ريش فيروزية وزهرة طبقية حمراء وبيضاء مبهجة. تنفتح المحفظة على مساحة داخلية منظمة بعناية: فتحات متعددة للبطاقات، ونافذة شفافة للهوية، وقسم للأوراق النقدية، وجيب سحاب نحاسي عتيق آمن للعملات المعدنية مع شرابة جلدية أنيقة. ختم شعار زهرة منقوش على الجانب الداخلي. تُسلَّم في كيس هدايا زهرة للمصنوعات الجلدية.",
@@ -962,11 +962,11 @@ let PRODUCTS = [
     isFeatured: true,
     tag_en: "Hand-Tooled Floral Art • Multi-Card Interior",
     tag_ar: "نقش زهور يدوي • فتحات متعددة للبطاقات",
-    image: "assets/images/product-daisy-wallet-01.png",
+    image: "assets/images/product-daisy-wallet-01.webp",
     gallery: [
-      "assets/images/product-daisy-wallet-01.png",
-      "assets/images/product-daisy-wallet-02.png",
-      "assets/images/product-daisy-wallet-03.png"
+      "assets/images/product-daisy-wallet-01.webp",
+      "assets/images/product-daisy-wallet-02.webp",
+      "assets/images/product-daisy-wallet-03.webp"
     ],
     description_en: "A distinctive long wallet handcrafted from natural vegetable-tanned leather and covered with hand-tooled daisy artwork. Warm rust-colored flower centers bring the detailed botanical pattern to life, while two antique brass snap closures keep the wallet secure. Inside, a full-length arrangement of card slots keeps everyday essentials organized in an elegant, slim profile.",
     description_ar: "محفظة طويلة مميزة مصنوعة يدويًا من الجلد الطبيعي المدبوغ نباتيًا، ومزينة بالكامل بنقوش زهور الأقحوان المحفورة يدويًا. تضيف مراكز الزهور الملونة بدرجات الصدأ دفئًا إلى التصميم النباتي الدقيق، بينما يحافظ زرا الإغلاق النحاسيان على محتويات المحفظة بأمان. تضم من الداخل مجموعة من فتحات البطاقات الممتدة بطول المحفظة لتنظيم الاحتياجات اليومية بأناقة.",
@@ -987,10 +987,10 @@ let PRODUCTS = [
     isFeatured: true,
     tag_en: "Pebbled Leather • Detachable Charm • Zip Closure",
     tag_ar: "جلد محبب • تعليقة قابلة للفصل • إغلاق بسحاب",
-    image: "assets/images/product-navy-charm-crossbody-01.png",
+    image: "assets/images/product-navy-charm-crossbody-01.webp",
     gallery: [
-      "assets/images/product-navy-charm-crossbody-01.png",
-      "assets/images/product-navy-charm-crossbody-02.png"
+      "assets/images/product-navy-charm-crossbody-01.webp",
+      "assets/images/product-navy-charm-crossbody-02.webp"
     ],
     description_en: "A sleek everyday crossbody handcrafted from rich midnight-navy pebbled leather. Its slim structured profile features a secure full-length zip closure, an exterior slip pocket, an adjustable leather strap with an ornate antique-brass buckle, and a detachable handcrafted leaf-and-star tassel charm for a distinctive finishing touch.",
     description_ar: "حقيبة كروس يومية أنيقة مصنوعة يدويًا من الجلد الطبيعي المحبب بلون كحلي داكن. تتميز بتصميم رفيع ومتماسك، وإغلاق آمن بسحاب ممتد بطول الحقيبة، وجيب خارجي سهل الوصول، وحزام جلدي قابل للتعديل بإبزيم نحاسي عتيق مزخرف، بالإضافة إلى تعليقة يدوية قابلة للفصل بتصميم أوراق ونجمة وشرابة جلدية.",

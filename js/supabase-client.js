@@ -321,7 +321,7 @@
           name_ar: c.name_ar || c.name_en || c.id,
           description_en: c.description_en || '',
           description_ar: c.description_ar || '',
-          image: ensureOriginalImageUrl(c.image || 'assets/images/placeholder-category-bags.jpg'),
+          image: ensureOriginalImageUrl(c.image || 'assets/images/placeholder-category-bags.webp'),
           responsive_images: normalizeResponsiveImages(c.responsive_images || c.responsiveImages),
           sort_order: typeof c.sort_order === 'number' ? c.sort_order : 100
         }));
