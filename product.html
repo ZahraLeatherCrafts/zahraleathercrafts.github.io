@@ -12,9 +12,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Tajawal:wght@400;500;700;800&display=swap" />
-  <link rel="stylesheet" href="css/style.css?v=6.5" />
+  <link rel="stylesheet" href="css/style.css?v=6.7" />
   <link rel="stylesheet" href="css/rtl.css" />
-  <link rel="stylesheet" href="css/responsive.css?v=4.6" />
+  <link rel="stylesheet" href="css/responsive.css?v=4.8" />
   <link rel="icon" type="image/png" href="assets/icons/logo-transparent.png" />
 </head>
 
@@ -115,8 +115,16 @@
           <div class="product-main-image">
             <img id="detailMainImage" src="assets/images/placeholder-product-bag-01.webp" alt="Product Main" />
           </div>
-          <div class="product-thumbs-row" id="detailThumbsRow">
-            <!-- Injected via product.js -->
+          <div class="product-thumbs-carousel">
+            <button type="button" class="thumbs-nav-arrow thumbs-nav-arrow--prev" id="detailThumbsPrevBtn" aria-label="Scroll thumbnails left" hidden>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+            </button>
+            <div class="product-thumbs-row" id="detailThumbsRow">
+              <!-- Injected via product.js -->
+            </div>
+            <button type="button" class="thumbs-nav-arrow thumbs-nav-arrow--next" id="detailThumbsNextBtn" aria-label="Scroll thumbnails right" hidden>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </button>
           </div>
           <div class="product-color-variants" id="productColorVariants" hidden aria-label="Choose color"></div>
         </div>
@@ -126,12 +134,6 @@
           <h1 class="product-detail-title" id="detailProductTitle">حقيبة كروس ماندالا التراثية</h1>
           <div class="product-detail-price" id="detailProductPrice">1450 <span
               style="font-size: 1.1rem; font-weight: 600;">ج.م</span></div>
-
-          <p class="product-detail-desc" id="detailProductDesc">
-            حقيبة الكتف التراثية المميزة من زهرة، مصنوعة يدويًا من جلد البقر الطبيعي المدبوغ نباتيًا. تتميز بزخرفة
-            ماندالا نباتية مرسومة يدويًا بدرجات الفيروزي والخردلي مع إبزيم نحاسي عتيق وحزام قابل للتعديل.
-          </p>
-
 
           <!-- Product Actions (Add to Cart & View Cart / Popup) -->
           <div
@@ -212,6 +214,13 @@
             <div class="spec-item">
               <span class="spec-label" data-i18n="dimensionsLabel">الأبعاد والمقاس:</span>
               <span class="spec-val" id="detailDimensions">٢٣ سم × ٢٠ سم × ٧.٥ سم</span>
+            </div>
+            <div class="spec-item spec-item-description">
+              <span class="spec-label" data-i18n="descriptionLabel">الوصف:</span>
+              <p class="spec-val product-detail-desc" id="detailProductDesc">
+                حقيبة الكتف التراثية المميزة من زهرة، مصنوعة يدويًا من جلد البقر الطبيعي المدبوغ نباتيًا. تتميز بزخرفة
+                ماندالا نباتية مرسومة يدويًا بدرجات الفيروزي والخردلي مع إبزيم نحاسي عتيق وحزام قابل للتعديل.
+              </p>
             </div>
           </div>
 
@@ -503,12 +512,12 @@
 
 
   <!-- Scripts -->
-  <script src="js/data.js?v=4.2"></script>
+  <script src="js/data.js?v=4.3"></script>
   <script src="js/cart.js?v=3.4"></script>
   <script src="js/app.js?v=5.7"></script>
   <script src="js/cf-client.js?v=1.2"></script>
   <script src="js/supabase-client.js?v=3.7"></script>
-  <script src="js/product.js?v=4.4"></script>
+  <script src="js/product.js?v=4.7"></script>
 </body>
 
 </html>
