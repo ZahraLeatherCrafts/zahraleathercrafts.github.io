@@ -1547,18 +1547,28 @@
           slides.forEach(function (slide, index) {
             if (index === nextIdx) {
               slide.classList.remove('is-leaving');
-              // Force layout so the incoming slide always starts from its offset position
+              slide.classList.add('is-resetting');
+              void slide.offsetWidth;
+              slide.classList.remove('is-resetting');
               void slide.offsetWidth;
               slide.classList.add('is-active');
             } else if (index === prevIdx && prevIdx !== nextIdx) {
               slide.classList.remove('is-active');
               slide.classList.add('is-leaving');
               setTimeout(function () {
-                if (current !== prevIdx) slide.classList.remove('is-leaving');
-              }, 900);
+                if (current !== prevIdx) {
+                  slide.classList.add('is-resetting');
+                  slide.classList.remove('is-leaving');
+                  void slide.offsetWidth;
+                  slide.classList.remove('is-resetting');
+                }
+              }, 850);
             } else {
+              slide.classList.add('is-resetting');
               slide.classList.remove('is-active');
               slide.classList.remove('is-leaving');
+              void slide.offsetWidth;
+              slide.classList.remove('is-resetting');
             }
           });
           var upcoming = (current + 1) % count;
