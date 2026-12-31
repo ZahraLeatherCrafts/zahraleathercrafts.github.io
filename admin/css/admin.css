@@ -66,7 +66,7 @@ body.modal-open {
 body.admin-app {
   min-height: 100vh;
   background-color: var(--bg-page);
-  background-image: url('../../assets/images/home-small-sprig-texture.png');
+  background-image: url('../../assets/images/home-small-sprig-texture.webp');
   background-attachment: fixed;
   background-position: center top;
   background-repeat: repeat;
@@ -80,7 +80,7 @@ body.admin-app {
   justify-content: center;
   min-height: 100vh;
   background:
-    url('../../assets/images/home-small-sprig-texture.png') center top / clamp(520px, 48vw, 700px) auto repeat,
+    url('../../assets/images/home-small-sprig-texture.webp') center top / clamp(520px, 48vw, 700px) auto repeat,
     linear-gradient(135deg, #1c1a17 0%, #29241f 60%, #3d3228 100%);
   background-attachment: fixed, scroll;
   padding: 20px;
