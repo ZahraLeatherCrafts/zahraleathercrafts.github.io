@@ -18,6 +18,51 @@ let currentProductResponsiveImages = {};
 let currentCategoryResponsiveImages = {};
 let isCustomIdEnabled = false;
 
+async function convertImageToWebP(file, maxWidth = 1600, quality = 0.84) {
+  if (!file || !file.type || !file.type.startsWith('image/')) return file;
+  const objUrl = URL.createObjectURL(file);
+  try {
+    const img = await new Promise((resolve, reject) => {
+      const el = new Image();
+      el.onload = () => resolve(el);
+      el.onerror = reject;
+      el.src = objUrl;
+    });
+    const natW = img.naturalWidth;
+    const natH = img.naturalHeight;
+    if (!natW || !natH) return file;
+
+    // Skip re-encoding if already WebP within maxWidth
+    if (file.type === 'image/webp' && natW <= maxWidth) return file;
+
+    const dw = natW > maxWidth ? maxWidth : natW;
+    const dh = Math.max(1, Math.round(natH * (dw / natW)));
+    const canvas = document.createElement('canvas');
+    canvas.width = dw;
+    canvas.height = dh;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return file;
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'high';
+    ctx.drawImage(img, 0, 0, dw, dh);
+
+    const blob = await new Promise(resolve => {
+      canvas.toBlob(b => resolve(b), 'image/webp', quality);
+    });
+    if (!blob || blob.type !== 'image/webp') return file;
+    // If original was already smaller and within maxWidth, keep it
+    if (natW <= maxWidth && blob.size >= file.size) return file;
+
+    const webpName = file.name.replace(/\.[^.]+$/, '') + '.webp';
+    return new File([blob], webpName, { type: 'image/webp', lastModified: Date.now() });
+  } catch (err) {
+    console.warn('WebP conversion skipped:', err);
+    return file;
+  } finally {
+    URL.revokeObjectURL(objUrl);
+  }
+}
+
 async function createResponsiveVariantsFromFile(file, widths = [400, 800, 1200], quality = 0.88) {
   if (!file || !file.type || !file.type.startsWith('image/')) return null;
   const objUrl = URL.createObjectURL(file);
@@ -1180,18 +1225,20 @@ async function handlePhotoUpload(event) {
   progressWrap.style.display = 'flex';
 
   for (let i = 0; i < files.length; i++) {
-    const file = files[i];
-    progressText.textContent = `Uploading photo ${i + 1} of ${files.length}…`;
+    const rawFile = files[i];
+    progressText.textContent = `Optimizing & uploading photo ${i + 1} of ${files.length}…`;
 
     try {
-      const ext = file.name.split('.').pop() || 'jpg';
+      const file = await convertImageToWebP(rawFile, 1600, 0.84);
+      const ext = (file.type === 'image/webp' ? 'webp' : (file.name.split('.').pop() || 'jpg'));
       const cleanFileName = `prod-${Date.now()}-${Math.random().toString(36).substring(2, 7)}.${ext}`;
 
       const { data, error } = await supabaseClient.storage
         .from(STORAGE_BUCKET)
         .upload(cleanFileName, file, {
           cacheControl: '31536000',
-          upsert: true
+          upsert: true,
+          contentType: file.type || 'image/webp'
         });
 
       if (error) {
