@@ -360,7 +360,7 @@
 
   .product-detail-grid {
     grid-template-columns: 1fr;
-    gap: 36px;
+    gap: 14px;
   }
 
   .product-detail-grid > *,
@@ -368,9 +368,28 @@
     min-width: 0;
   }
 
+  .product-info-wrap {
+    display: contents;
+  }
+
+  .product-detail-title {
+    order: -1;
+    margin-bottom: 0;
+    font-size: clamp(1.55rem, 6vw, 2rem);
+  }
+
   .product-gallery-wrap {
     position: relative;
     top: 0;
+    order: 0;
+  }
+
+  .product-info-wrap > *:not(.product-detail-title) {
+    order: 1;
+  }
+
+  .product-detail-price {
+    margin-bottom: 4px;
   }
 
   .footer-grid {
