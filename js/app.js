@@ -1541,10 +1541,25 @@
         };
 
         var advanceTo = function (nextIdx) {
+          var prevIdx = current;
           waitingForIndex = -1;
           current = nextIdx;
           slides.forEach(function (slide, index) {
-            slide.classList.toggle('is-active', index === current);
+            if (index === nextIdx) {
+              slide.classList.remove('is-leaving');
+              // Force layout so the incoming slide always starts from its offset position
+              void slide.offsetWidth;
+              slide.classList.add('is-active');
+            } else if (index === prevIdx && prevIdx !== nextIdx) {
+              slide.classList.remove('is-active');
+              slide.classList.add('is-leaving');
+              setTimeout(function () {
+                if (current !== prevIdx) slide.classList.remove('is-leaving');
+              }, 900);
+            } else {
+              slide.classList.remove('is-active');
+              slide.classList.remove('is-leaving');
+            }
           });
           var upcoming = (current + 1) % count;
           prepareSlideImage(slides[upcoming] && slides[upcoming].querySelector('img'));
