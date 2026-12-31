@@ -165,13 +165,13 @@ let allCategories = [];
 let categoriesLoaded = false;
 
 const DEFAULT_ADMIN_CATEGORIES = [
-  { id: 'bags', slug: 'bags', name_en: 'Crossbody & Bags', name_ar: 'حقائب وكروس', description_en: 'Artisanal shoulder bags, backpacks and totes tailored from full-grain leather.', description_ar: 'حقائب كتف وظهر وتوت يدوية الصنع من أجود أنواع الجلود الطبيعية.', image: 'assets/images/placeholder-category-bags.jpg', sort_order: 10, is_visible: true },
-  { id: 'wallets', slug: 'wallets', name_en: 'Wallets & Cardholders', name_ar: 'محافظ وحوامل بطاقات', description_en: 'Sleek bifold wallets and slim minimalist cardholders with stamped initials.', description_ar: 'محافظ ثنائية الطي وحوامل بطاقات رفيعة مع حفر الحروف والأسماء.', image: 'assets/images/placeholder-category-wallets.jpg', sort_order: 20, is_visible: true },
-  { id: 'passports', slug: 'passports', name_en: 'Passport Holders', name_ar: 'أغلفة جوازات السفر', description_en: 'Heritage travel covers with custom Arabic calligraphy and gold foil stamping.', description_ar: 'أغلفة سفر تراثية راقية بتطريز وحفر الخط العربي والرقائق الذهبية.', image: 'assets/images/placeholder-category-passports.jpg', sort_order: 30, is_visible: true },
-  { id: 'belts', slug: 'belts', name_en: 'Handcrafted Belts', name_ar: 'أحزمة جلد طبيعي', description_en: 'Full-grain thick leather belts with solid brushed antique brass buckles.', description_ar: 'أحزمة متينة من الجلد السميك الفاخر بإبزيم نحاسي كلاسيكي عتيق.', image: 'assets/images/placeholder-category-belts.jpg', sort_order: 40, is_visible: true },
-  { id: 'mens', slug: 'mens', name_en: "Men's Collection", name_ar: 'تشكيلة رجالي', description_en: "Classic men's leather wallets, belts, cardholders, and everyday essentials.", description_ar: 'محافظ وأحزمة وإكسسوارات رجالية فاخرة من الجلد الطبيعي الخالص.', image: 'assets/images/placeholder-category-wallets.jpg', sort_order: 50, is_visible: true },
-  { id: 'quran', slug: 'quran', name_en: 'Quran Covers', name_ar: 'أغلفة المصحف الشريف', description_en: 'Hand-embossed genuine leather covers featuring intricate Islamic Arabesque motifs.', description_ar: 'أغلفة جلدية فاخرة محفورة يدويًا بنقوش إسلامية وزخارف أرابيسك أصيلة.', image: 'assets/images/placeholder-category-quran.jpg', sort_order: 60, is_visible: true },
-  { id: 'custom', slug: 'custom', name_en: 'Custom Orders', name_ar: 'طلبات خاصة وتطريز', description_en: 'Bespoke handmade gifts, customized monograms, initials, and tailored dimensions.', description_ar: 'هدايا يدوية مخصصة، حفر الأسماء والأحرف، ومقاسات خاصة حسب الطلب.', image: 'assets/images/placeholder-category-custom.jpg', sort_order: 70, is_visible: true }
+  { id: 'bags', slug: 'bags', name_en: 'Crossbody & Bags', name_ar: 'حقائب وكروس', description_en: 'Artisanal shoulder bags, backpacks and totes tailored from full-grain leather.', description_ar: 'حقائب كتف وظهر وتوت يدوية الصنع من أجود أنواع الجلود الطبيعية.', image: 'assets/images/placeholder-category-bags.webp', sort_order: 10, is_visible: true },
+  { id: 'wallets', slug: 'wallets', name_en: 'Wallets & Cardholders', name_ar: 'محافظ وحوامل بطاقات', description_en: 'Sleek bifold wallets and slim minimalist cardholders with stamped initials.', description_ar: 'محافظ ثنائية الطي وحوامل بطاقات رفيعة مع حفر الحروف والأسماء.', image: 'assets/images/placeholder-category-wallets.webp', sort_order: 20, is_visible: true },
+  { id: 'passports', slug: 'passports', name_en: 'Passport Holders', name_ar: 'أغلفة جوازات السفر', description_en: 'Heritage travel covers with custom Arabic calligraphy and gold foil stamping.', description_ar: 'أغلفة سفر تراثية راقية بتطريز وحفر الخط العربي والرقائق الذهبية.', image: 'assets/images/placeholder-category-passports.webp', sort_order: 30, is_visible: true },
+  { id: 'belts', slug: 'belts', name_en: 'Handcrafted Belts', name_ar: 'أحزمة جلد طبيعي', description_en: 'Full-grain thick leather belts with solid brushed antique brass buckles.', description_ar: 'أحزمة متينة من الجلد السميك الفاخر بإبزيم نحاسي كلاسيكي عتيق.', image: 'assets/images/placeholder-category-belts.webp', sort_order: 40, is_visible: true },
+  { id: 'mens', slug: 'mens', name_en: "Men's Collection", name_ar: 'تشكيلة رجالي', description_en: "Classic men's leather wallets, belts, cardholders, and everyday essentials.", description_ar: 'محافظ وأحزمة وإكسسوارات رجالية فاخرة من الجلد الطبيعي الخالص.', image: 'assets/images/placeholder-category-wallets.webp', sort_order: 50, is_visible: true },
+  { id: 'quran', slug: 'quran', name_en: 'Quran Covers', name_ar: 'أغلفة المصحف الشريف', description_en: 'Hand-embossed genuine leather covers featuring intricate Islamic Arabesque motifs.', description_ar: 'أغلفة جلدية فاخرة محفورة يدويًا بنقوش إسلامية وزخارف أرابيسك أصيلة.', image: 'assets/images/placeholder-category-quran.webp', sort_order: 60, is_visible: true },
+  { id: 'custom', slug: 'custom', name_en: 'Custom Orders', name_ar: 'طلبات خاصة وتطريز', description_en: 'Bespoke handmade gifts, customized monograms, initials, and tailored dimensions.', description_ar: 'هدايا يدوية مخصصة، حفر الأسماء والأحرف، ومقاسات خاصة حسب الطلب.', image: 'assets/images/placeholder-category-custom.webp', sort_order: 70, is_visible: true }
 ];
 
 // ─── INITIALIZATION ─────────────────────────────────────────────────
@@ -1766,7 +1766,7 @@ function renderOrders() {
             : '';
           const hasCustomBlock = Boolean(itemCustomNote || itemCustomImages.length);
           return `<div class="order-admin-item">
-          <img class="order-admin-item-image" src="${escapeHtml(resolveImageUrl(item.image || 'assets/images/placeholder-product-bag-01.jpg'))}" alt="${escapeHtml(item.name_en || item.name_ar || 'Product')}" loading="lazy" />
+          <img class="order-admin-item-image" src="${escapeHtml(resolveImageUrl(item.image || 'assets/images/placeholder-product-bag-01.webp'))}" alt="${escapeHtml(item.name_en || item.name_ar || 'Product')}" loading="lazy" />
           <div class="order-admin-item-info"><strong>${escapeHtml(item.name_en || item.name_ar || item.id || 'Product')}</strong>${item.variant ? `<span>${escapeHtml(item.variant)}</span>` : ''}${hasCustomBlock ? `<span class="order-admin-item-custom">${itemCustomNote ? `✨ <b>Custom Request:</b> ${escapeHtml(itemCustomNote)}` : '📷 <b>Attached Photo(s):</b>'}${customPhotosHtml}</span>` : ''}<span>${Number(item.qty) || 0} × ${formatOrderMoney(item.unit_price)} EGP</span></div>
           <strong class="order-admin-item-total">${formatOrderMoney(Number(item.qty) * Number(item.unit_price))} EGP</strong>
         </div>`;
@@ -2841,7 +2841,7 @@ function renderReviews() {
         <div class="review-content-body">
           ${r.image_url ? `
             <div class="review-product-photo-wrap" onclick="openImagePreview('${escapeJs(r.image_url)}')">
-              <img src="${escapeHtml(r.image_url)}" alt="Customer Photo" onerror="this.src='../assets/images/placeholder-product-bag-01.jpg'" />
+              <img src="${escapeHtml(r.image_url)}" alt="Customer Photo" onerror="this.src='../assets/images/placeholder-product-bag-01.webp'" />
               ${!photoVisible ? '<span class="photo-hidden-badge">Photo Hidden</span>' : ''}
             </div>
           ` : ''}
@@ -3435,8 +3435,8 @@ async function loadWebsiteContent() {
         id: `cat_${cat.id}`,
         section_name: `Category: ${cat.name_en}`,
         description: `${cat.name_en} card photo in the categories showcase`,
-        image_url: cat.image || 'assets/images/placeholder-category-bags.jpg',
-        default_url: cat.image || 'assets/images/placeholder-category-bags.jpg'
+        image_url: cat.image || 'assets/images/placeholder-category-bags.webp',
+        default_url: cat.image || 'assets/images/placeholder-category-bags.webp'
       }));
 
     if (missingCatEntries.length > 0) {
@@ -3739,7 +3739,7 @@ function renderCategoriesAdminList() {
 
   container.innerHTML = list.map((cat, idx) => {
     const productCount = allProducts.filter(p => p.category === cat.id || (Array.isArray(p.additional_categories) && p.additional_categories.includes(cat.id))).length;
-    const imgSrc = resolveImageUrl(cat.image || 'assets/images/placeholder-category-bags.jpg');
+    const imgSrc = resolveImageUrl(cat.image || 'assets/images/placeholder-category-bags.webp');
     const isVisible = cat.is_visible !== false;
     return `
       <article class="category-admin-card ${isVisible ? '' : 'is-hidden'}" data-category-id="${escapeHtml(cat.id)}">
@@ -3811,7 +3811,7 @@ function openAddCategoryModal() {
   document.getElementById('catSortOrder').value = maxOrder + 10;
   document.getElementById('catDescEn').value = '';
   document.getElementById('catDescAr').value = '';
-  document.getElementById('catImageUrl').value = 'assets/images/placeholder-category-bags.jpg';
+  document.getElementById('catImageUrl').value = 'assets/images/placeholder-category-bags.webp';
   currentCategoryResponsiveImages = {};
   const visCheck = document.getElementById('catIsVisible');
   if (visCheck) visCheck.checked = true;
@@ -3913,7 +3913,7 @@ async function saveCategoryForm(e) {
     const sort_order = parseInt(document.getElementById('catSortOrder').value, 10) || 10;
     const description_en = document.getElementById('catDescEn').value.trim();
     const description_ar = document.getElementById('catDescAr').value.trim();
-    const image = document.getElementById('catImageUrl').value.trim() || 'assets/images/placeholder-category-bags.jpg';
+    const image = document.getElementById('catImageUrl').value.trim() || 'assets/images/placeholder-category-bags.webp';
     const visCheck = document.getElementById('catIsVisible');
     const is_visible = visCheck ? visCheck.checked : true;
 
