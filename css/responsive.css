@@ -774,7 +774,7 @@
   background-color: #f5f3ef;
   background-image:
     linear-gradient(rgba(250, 249, 246, 0.9), rgba(250, 249, 246, 0.9)),
-    url('../assets/images/botanical-pattern-reference-cream-subtle.png');
+    url('../assets/images/botanical-pattern-reference-cream-subtle.webp');
   background-size: auto, 460px auto;
   background-position: center top;
 }
@@ -838,7 +838,7 @@
   background-color: #f6f2ea;
   background-image:
     linear-gradient(rgba(246, 242, 234, 0.92), rgba(246, 242, 234, 0.92)),
-    url('../assets/images/botanical-pattern-reference-cream-subtle.png');
+    url('../assets/images/botanical-pattern-reference-cream-subtle.webp');
 }
 
 .drawer-header {
