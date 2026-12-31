@@ -386,8 +386,10 @@
 @media (min-width: 641px) {
   .product-main-image {
     aspect-ratio: 1 / 1;
+    max-width: clamp(300px, calc(100vh - 310px), 490px);
+    max-height: clamp(300px, calc(100vh - 310px), 490px);
     width: 100%;
-    margin-inline: 0;
+    margin-inline: auto;
   }
 
   .product-main-image img {
