@@ -178,11 +178,42 @@
     const galleryImages = allImages;
     let activeGalleryIndex = 0;
     let galleryTransitionTimer = null;
+    let galleryTransitionToken = 0;
     let thumbScrollRaf = null;
+    const preloadedImages = new Map();
 
     const mainImageWrap = mainImg.closest('.product-main-image');
     const thumbsPrevBtn = document.getElementById('detailThumbsPrevBtn');
     const thumbsNextBtn = document.getElementById('detailThumbsNextBtn');
+
+    function preloadGalleryImage(srcUrl) {
+      if (!srcUrl) return Promise.resolve();
+      if (preloadedImages.has(srcUrl)) return preloadedImages.get(srcUrl);
+      const p = new Promise(function (resolve) {
+        const loader = new Image();
+        loader.decoding = 'async';
+        const done = function () {
+          if (typeof loader.decode === 'function') {
+            loader.decode().then(resolve, resolve);
+          } else {
+            resolve();
+          }
+        };
+        loader.onload = done;
+        loader.onerror = resolve;
+        loader.src = srcUrl;
+        if (loader.complete && loader.naturalWidth > 0) done();
+      });
+      preloadedImages.set(srcUrl, p);
+      return p;
+    }
+
+    function clearOutgoingSlides() {
+      if (!mainImageWrap) return;
+      mainImageWrap.querySelectorAll('img.detail-slide-outgoing').forEach(function (el) {
+        if (el.parentNode) el.parentNode.removeChild(el);
+      });
+    }
 
     function animateThumbScrollTo(targetLeft, duration) {
       if (!thumbsRow) return;
@@ -237,6 +268,7 @@
       const prevIdx = activeGalleryIndex;
       const newSrc = galleryImages[nextIdx];
       activeGalleryIndex = nextIdx;
+      const token = ++galleryTransitionToken;
 
       thumbsRow.querySelectorAll('.thumb-item').forEach(function (t, i) {
         t.classList.toggle('active', i === nextIdx);
@@ -250,28 +282,56 @@
 
       scrollThumbIntoView(nextIdx);
 
-      if (opts.instant || prevIdx === nextIdx) {
+      if (opts.instant || prevIdx === nextIdx || !mainImageWrap) {
+        clearOutgoingSlides();
         applyDetailMainAttrs(newSrc);
-        mainImg.classList.remove('is-sliding-out-left', 'is-sliding-out-right', 'is-sliding-in-left', 'is-sliding-in-right');
+        mainImg.classList.remove('is-resetting', 'is-offset-left', 'is-offset-right');
         return;
       }
 
+      const isRtl = document.documentElement.dir === 'rtl';
       const goingForward = nextIdx > prevIdx;
-      const outCls = goingForward ? 'is-sliding-out-left' : 'is-sliding-out-right';
-      const inCls = goingForward ? 'is-sliding-in-right' : 'is-sliding-in-left';
+      const slideForwardVisual = isRtl ? !goingForward : goingForward;
+      const enterClass = slideForwardVisual ? 'is-offset-right' : 'is-offset-left';
+      const exitClass = slideForwardVisual ? 'is-offset-left' : 'is-offset-right';
 
-      if (galleryTransitionTimer) clearTimeout(galleryTransitionTimer);
-      mainImg.classList.remove('is-sliding-out-left', 'is-sliding-out-right', 'is-sliding-in-left', 'is-sliding-in-right');
-      mainImg.classList.add(outCls);
+      // Keep the current photo 100% visible until the next image is loaded & decoded
+      preloadGalleryImage(newSrc).then(function () {
+        if (token !== galleryTransitionToken) return;
 
-      galleryTransitionTimer = setTimeout(function () {
+        if (galleryTransitionTimer) clearTimeout(galleryTransitionTimer);
+        clearOutgoingSlides();
+
+        const outgoing = mainImg.cloneNode(false);
+        outgoing.removeAttribute('id');
+        outgoing.className = 'detail-slide-outgoing';
+        outgoing.setAttribute('aria-hidden', 'true');
+        outgoing.style.opacity = '1';
+        mainImageWrap.insertBefore(outgoing, mainImg);
+
+        mainImg.classList.add('is-resetting');
+        mainImg.classList.remove('is-offset-left', 'is-offset-right');
+        mainImg.classList.add(enterClass);
         applyDetailMainAttrs(newSrc);
-        mainImg.classList.remove(outCls);
-        mainImg.classList.add(inCls);
+
+        // Force layout so both slides start from their exact initial coordinates
         void mainImg.offsetWidth;
-        mainImg.classList.remove(inCls);
-      }, 210);
+        void outgoing.offsetWidth;
+
+        mainImg.classList.remove('is-resetting');
+        mainImg.classList.remove(enterClass);
+        outgoing.classList.add(exitClass);
+
+        galleryTransitionTimer = setTimeout(function () {
+          if (token === galleryTransitionToken) clearOutgoingSlides();
+        }, 650);
+      });
     }
+
+    // Warm up the other gallery photos in the background so switching feels instant
+    setTimeout(function () {
+      galleryImages.slice(1).forEach(preloadGalleryImage);
+    }, 400);
 
     thumbsRow.innerHTML = galleryImages.map(function (imgSrc, idx) {
       const thumbAttrs = (window.ZahraApp && typeof window.ZahraApp.buildResponsiveImageAttrs === 'function')
